@@ -74,7 +74,7 @@ img{display:block;max-width:100%;height:auto}
 .skip:focus{left:12px;text-decoration:none}
 
 /* navigation: the one floating glass layer */
-.nav{position:fixed;top:12px;left:50%;z-index:50;width:min(1080px,calc(100% - 24px));transform:translateX(-50%);border-radius:26px;background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.nav{position:fixed;top:12px;left:50%;z-index:50;width:min(1128px,calc(100% - 24px));transform:translateX(-50%);border-radius:26px;background:var(--glass);border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
 .brand{font-size:1.0625rem;font-weight:600;letter-spacing:-.02em;color:var(--label);white-space:nowrap}
 .brand:hover{text-decoration:none}
 .nav-list{position:relative;display:none;align-items:center;gap:2px}
@@ -235,7 +235,8 @@ footer strong{color:var(--label);font-weight:600}
 @keyframes navin{from{opacity:0;filter:blur(10px);transform:translate(-50%,-16px) scale(.96)}to{opacity:1;filter:blur(0);transform:translate(-50%,0)}}
 .nav-bar{height:52px;padding:0 8px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .nav-end{display:flex;align-items:center;gap:8px}
-@media (min-width:900px){.nav.compact{width:min(1040px,calc(100% - 24px))}}
+@media (min-width:900px){.nav.compact{width:min(1112px,calc(100% - 24px))}}
+@media (min-width:900px) and (max-width:1080px){.nav-cta span{display:none}.nav-cta{padding:0 12px}}
 .nav-list a{white-space:nowrap}
 @media (max-width:1180px){.nav-list a{padding:6px 9px}.brand span{display:none}}
 .nav.menu-open,.nav.m-open{background:var(--glass-thick);box-shadow:0 24px 70px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.06)}
@@ -567,23 +568,18 @@ html.cine{scroll-behavior:auto}
 /* ===== ghost cursor: Borja driving the page ===== */
 .ghost-layer{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .5s ease}
 .ghost-layer.on{opacity:1}
-.ghost{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
-.ghost svg{position:absolute;left:-3px;top:-2px;width:26px;height:26px;transition:opacity .15s,transform .25s var(--spring);filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
-.g-arrow path{fill:#111;stroke:#fff;stroke-width:1.4;stroke-linejoin:round}
-.g-beam{left:-12px!important;top:-12px!important;opacity:0}
-.g-beam path{fill:none;stroke:#111;stroke-width:2.2;stroke-linecap:round}
-.ghost[data-shape="beam"] .g-arrow{opacity:0}
-.ghost[data-shape="beam"] .g-beam{opacity:1}
-.ghost.press svg{transform:scale(.82)}
-.ghost-tag{position:absolute;left:18px;top:22px;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 6px;border-radius:999px;white-space:nowrap;font-size:.75rem;font-weight:600;letter-spacing:.01em;color:#fff;background:rgba(10,132,255,.55);-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.15),0 6px 18px rgba(10,132,255,.35)}
+.ghost-tag{position:absolute;left:0;top:0;will-change:transform;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 6px;border-radius:999px;white-space:nowrap;font-size:.75rem;font-weight:600;letter-spacing:.01em;color:#fff;background:rgba(10,132,255,.55);-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.15),0 6px 18px rgba(10,132,255,.35)}
 .ghost-tag b{display:inline-grid;place-items:center;height:18px;padding:0 7px;border-radius:9px;background:rgba(255,255,255,.92);color:#0a84ff;font-weight:700}
 .ghost-tag em{font-style:normal}
 .ghost-sel i{position:absolute;border-radius:3px;background:rgba(10,132,255,.28);box-shadow:0 0 0 1px rgba(10,132,255,.12)}
 .ghost-drop{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;-webkit-backdrop-filter:blur(3px) saturate(180%) brightness(1.08);backdrop-filter:blur(3px) saturate(180%) brightness(1.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 6px 12px rgba(255,255,255,.35),0 6px 20px rgba(10,132,255,.35);animation:drop .85s var(--spring) forwards}
 @keyframes drop{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
-.ghost-on{outline:2px solid rgba(10,132,255,.55);outline-offset:4px;border-radius:12px;transition:outline-color .3s}
+.ghost-on{transition:outline-color .3s}
+.ghostb{position:absolute;opacity:1!important;background:rgba(10,132,255,.10)!important}
+.ghostb:not(.morph){background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(10,132,255,.16) 60%,rgba(10,132,255,.28))!important}
+.present.idle .ghostb{opacity:1!important}
 .chip.ghost-on,.badge.ghost-on,.btn.ghost-on{border-radius:980px}
-@media (hover:none){.ghost svg{width:22px;height:22px}.ghost-tag{font-size:.6875rem}}
+@media (hover:none){.ghost-tag{font-size:.6875rem}}
 
 /* ===== Liquid Glass: specular light and a rim that catches the pointer ===== */
 :root{--lg-hi:rgba(255,255,255,.85);--lg-rim:rgba(255,255,255,.9);--lg-rim-lo:rgba(255,255,255,.08)}
@@ -666,8 +662,8 @@ background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filt
 .pj-stats b{display:block;font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.03em}
 .pj-stats span{font-size:.8125rem;color:var(--label-2)}
 @media (max-width:640px){.pj-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pj-chips{justify-content:center;margin-top:20px}
-.pj-head .actions{justify-content:center}
+.pj-chips{justify-content:center;margin-top:22px;max-width:660px}
+.pj-head .actions{justify-content:center;margin-top:28px}
 
 /* BC OS story: a laptop that follows the steps */
 .pj-steps{list-style:none;margin:0;padding:0;display:grid;gap:28px}
@@ -750,8 +746,6 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .pres::before,.toast::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,var(--lg-hi),transparent 40%);opacity:.45;mix-blend-mode:soft-light}
 .pres,.toast{isolation:isolate}
 /* tap: a drop of glass where you press */
-.tap-drop{position:fixed;z-index:120;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;-webkit-backdrop-filter:blur(2px) saturate(190%) brightness(1.1);backdrop-filter:blur(2px) saturate(190%) brightness(1.1);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.8),inset 0 8px 14px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.12);animation:tapdrop .7s var(--spring) forwards}
-.lg-refract .tap-drop{backdrop-filter:url(#lg-circle) blur(1px) saturate(190%) brightness(1.1)}
 @keyframes tapdrop{from{transform:scale(.25);opacity:1}to{transform:scale(1.35);opacity:0}}
 /* windows and cards lean toward the pointer */
 .mac.lift,.card.lift,.hob-win,.pj-monitor{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,0px),0) scale(var(--sc,1));transition:transform .6s var(--spring),box-shadow .6s var(--spring)}
@@ -777,25 +771,6 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 /* section titles: a soft light passes once they have risen */
 .sec-title.title-in .tw>span{background:linear-gradient(100deg,var(--label) 40%,color-mix(in srgb,var(--accent) 70%,var(--label)) 50%,var(--label) 60%) 120% 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:titlelight 1.6s ease calc(var(--w) * 70ms + .5s) both}
 @keyframes titlelight{from{background-position:120% 0}to{background-position:-20% 0}}
-/* ===== bubble pointer: a drop of Liquid Glass replaces the cursor ===== */
-html.bubble-on,html.bubble-on *{cursor:none!important}
-.bubble{position:fixed;left:0;top:0;z-index:2147483000;width:22px;height:22px;border-radius:11px;pointer-events:none;contain:layout style;will-change:transform,width,height;opacity:0;transition:opacity .25s ease,background-color .3s ease,box-shadow .3s ease;
-  background:rgba(255,255,255,.10);-webkit-backdrop-filter:blur(2px) saturate(190%) brightness(1.08);backdrop-filter:blur(2px) saturate(190%) brightness(1.08);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 0 0 1.6px rgba(0,0,0,.10),inset 0 5px 9px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,0,0,.06),0 3px 12px rgba(0,0,0,.20)}
-.bubble::after{content:"";position:absolute;left:18%;top:9%;width:46%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),rgba(255,255,255,0));opacity:.8;transition:opacity .3s}
-.bubble.show{opacity:1}
-.bubble.morph{background:rgba(127,127,127,.10);-webkit-backdrop-filter:saturate(170%) brightness(1.06);backdrop-filter:saturate(170%) brightness(1.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 0 0 1.4px rgba(0,0,0,.06),inset 0 8px 16px rgba(255,255,255,.22),0 6px 22px rgba(0,0,0,.14)}
-.bubble.morph::after{opacity:.35}
-.bubble.beam{background:var(--accent);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.bubble.beam::after{opacity:0}
-.lg-refract .bubble{backdrop-filter:url(#lg-circle) blur(1px) saturate(190%) brightness(1.08)}
-.lg-refract .bubble.morph{backdrop-filter:url(#lg-pill) saturate(170%) brightness(1.06)}
-.lg-refract .bubble.beam{backdrop-filter:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bubble{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 5px 9px rgba(255,255,255,.25),0 3px 14px rgba(0,0,0,.55)}:root:not([data-theme="light"]) .bubble.morph{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),inset 0 8px 16px rgba(255,255,255,.12),0 6px 22px rgba(0,0,0,.4)}}
-:root[data-theme="dark"] .bubble{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 5px 9px rgba(255,255,255,.25),0 3px 14px rgba(0,0,0,.55)}
-:root[data-theme="dark"] .bubble.morph{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),inset 0 8px 16px rgba(255,255,255,.12),0 6px 22px rgba(0,0,0,.4)}
-.present.idle .bubble{opacity:0}
-@media (prefers-reduced-transparency:reduce){.bubble,.bubble.morph{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,132,255,.25)}}
 @media (prefers-reduced-motion:reduce){[data-clip]{clip-path:none}[data-clip] img{transform:none}.mac.lift,.card.lift,.hob-win{transform:none!important}.sec-title.title-in .tw>span{animation:none;-webkit-text-fill-color:currentColor}.tap-drop{display:none}}
 @media (hover:none){.mac.lift::before,.hob-win::before,.card.lift::before{display:none}}
 
@@ -813,6 +788,7 @@ html{scroll-behavior:auto}
 <script>
 (function(){var d=document.documentElement;try{d.lang='es';var t=localStorage.getItem('bc-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();
 </script>
+<script src="./assets/liquid.js" defer></script>
 </head>
 <body>
 <svg class="lg-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lg-pill" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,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" result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lg-circle" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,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" result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="lg-panel" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="data:image/png;base64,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" result="m" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="m" scale="30" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -2004,19 +1980,18 @@ sistemas  redes  ciberseguridad  automatización  ia
     if (!reduce) {
       const layer = document.createElement('div');
       layer.className = 'ghost-layer'; layer.setAttribute('aria-hidden', 'true');
-      layer.innerHTML = '<div class="ghost-sel"></div><div class="ghost" data-shape="arrow">'
-        + '<svg class="g-arrow" viewBox="0 0 24 24"><path d="M4.5 2.8l14.7 10.9-6.6.9 3.8 7.3-2.9 1.5-3.8-7.4-5.2 4.3z"/></svg>'
-        + '<svg class="g-beam" viewBox="0 0 24 24"><path d="M9 3.5h6M9 20.5h6M12 3.5v17"/></svg>'
-        + '<span class="ghost-tag"><b>Borja</b><em></em></span></div>';
+      layer.innerHTML = '<div class="ghost-sel"></div><div class="bubble show ghostb"></div><span class="ghost-tag"><b>Borja</b><em></em></span>';
       document.body.appendChild(layer);
       this._cleanup.push(() => layer.remove());
-      const ghost = layer.querySelector('.ghost'), tag = layer.querySelector('.ghost-tag em'), selBox = layer.querySelector('.ghost-sel');
+      const drop = layer.querySelector('.ghostb'), tagEl = layer.querySelector('.ghost-tag'), tag = tagEl.querySelector('em'), selBox = layer.querySelector('.ghost-sel');
       const steps = CHOREO.map(s_ => ({ ...s_, el: null }));
       const resolve = () => steps.forEach(s_ => { s_.el = root.querySelector(s_.sel); });
       resolve();
       let cur = -1, phase = 'idle', t0 = 0, done = false;
+      /* a drop of water: position on a critically damped spring, size and corners on a bouncy one */
       const pos = { x: innerWidth * 0.82, y: innerHeight * 0.75, vx: 0, vy: 0 };
-      const W = 2 * Math.PI / 0.5;                       /* critically damped spring, response 0.5 s */
+      const D = { w: 26, h: 26, r: 13, vw: 0, vh: 0, vr: 0 };
+      const W = 2 * Math.PI / 0.55;
       const visible = (el) => { if (!el || !el.getClientRects().length) return null; const r = el.getBoundingClientRect(); return r.bottom > innerHeight * 0.12 && r.top < innerHeight * 0.82 && r.width > 0 ? r : null; };
       const pick = () => {
         let best = -1, bd = 1e9;
@@ -2027,59 +2002,77 @@ sistemas  redes  ciberseguridad  automatización  ia
       const clearSel = () => { selBox.innerHTML = ''; };
       const drawSel = (el, s) => {
         const rects = textRects(el), total = rects.reduce((a, r) => a + r.width, 0);
-        let left = total * s, html = '', end = null;
+        let left = total * s, h = '', end = null;
         rects.forEach(r => {
           const w = Math.max(0, Math.min(r.width, left)); left -= r.width;
-          if (w > 0) { html += `<i style="left:${r.left}px;top:${r.top}px;width:${w}px;height:${r.height}px"></i>`; end = { x: r.left + w, y: r.top + r.height / 2 }; }
+          if (w > 0) { h += `<i style="left:${r.left}px;top:${r.top}px;width:${w}px;height:${r.height}px"></i>`; end = { x: r.left + w, y: r.top + r.height / 2 }; }
         });
-        selBox.innerHTML = html;
-        return { start: rects[0] ? { x: rects[0].left, y: rects[0].top + rects[0].height / 2 } : null, end };
+        selBox.innerHTML = h;
+        return { start: rects[0] ? { x: rects[0].left, y: rects[0].top + rects[0].height / 2 } : null, end, rects };
       };
       const ripple = (x, y) => {
         const d = document.createElement('span'); d.className = 'ghost-drop'; d.style.left = x + 'px'; d.style.top = y + 'px';
         layer.appendChild(d); setTimeout(() => d.remove(), 900);
       };
+      const radiusOf = (el) => { const v = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; return v ? v + 5 : 14; };
+      /* where the drop goes, and what shape it takes there */
       const goal = () => {
         const s_ = steps[cur]; if (!s_ || !s_.el) return null;
         const r = s_.el.getBoundingClientRect();
         if (s_.act === 'select') {
           const sel = drawSel(s_.el, phase === 'select' ? Math.min(1, (performance.now() - t0) / 700) : done ? 1 : 0);
+          if (done && sel.rects.length === 1 && sel.rects[0].width < 560) { const q_ = sel.rects[0]; return { x: q_.left + q_.width / 2, y: q_.top + q_.height / 2, w: q_.width + 16, h: q_.height + 10, r: 12 }; }
           if (phase === 'select' && sel.end) return sel.end;
-          if (done && sel.end) return { x: sel.end.x + 6, y: sel.end.y + 4 };
-          return sel.start ? { x: sel.start.x - 2, y: sel.start.y } : { x: r.left, y: r.top + r.height / 2 };
+          if (done && sel.end) return { x: sel.end.x + 8, y: sel.end.y };
+          return sel.start ? { x: sel.start.x - 4, y: sel.start.y } : { x: r.left, y: r.top + r.height / 2 };
         }
+        if (done && r.width <= 560 && r.height <= 120) return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width + 12, h: r.height + 12, r: radiusOf(s_.el) };
         return { x: r.left + Math.min(r.width * 0.62, r.width - 6), y: r.top + r.height * 0.62 };
       };
       let last = performance.now(), gRaf = 0;
       const frame = (now) => {
         const dt = Math.min(0.033, (now - last) / 1000); last = now;
         const g = goal();
+        let tw = 26, th = 26, tr = 13;
         if (g) {
           const ax = W * W * (g.x - pos.x) - 2 * W * pos.vx, ay = W * W * (g.y - pos.y) - 2 * W * pos.vy;
           pos.vx += ax * dt; pos.vy += ay * dt; pos.x += pos.vx * dt; pos.y += pos.vy * dt;
+          if (g.w) { tw = g.w; th = g.h; tr = Math.min(g.r, Math.min(g.w, g.h) / 2); }
           const dist = Math.hypot(g.x - pos.x, g.y - pos.y), s_ = steps[cur];
           if (phase === 'travel' && dist < 3) {
-            if (s_.act === 'select') { phase = 'select'; t0 = now; ghost.dataset.shape = 'beam'; }
+            if (s_.act === 'select') { phase = 'select'; t0 = now; }
             else {
-              phase = 'hold'; done = true; ghost.classList.add('press'); setTimeout(() => ghost.classList.remove('press'), 160);
+              phase = 'hold'; done = true;
               if (s_.act === 'click') ripple(pos.x, pos.y);
               s_.el.classList.add('ghost-on');
             }
           }
-          if (phase === 'select' && now - t0 > 760) { phase = 'hold'; done = true; ghost.dataset.shape = 'arrow'; }
+          if (phase === 'select' && now - t0 > 760) { phase = 'hold'; done = true; }
         }
-        ghost.style.transform = `translate3d(${pos.x}px,${pos.y}px,0)`;
-        gRaf = requestAnimationFrame(frame);
+        if (phase === 'select') { tw = 18; th = 30; tr = 9; }                 /* narrows into a caret while it selects */
+        D.vw += (-380 * (D.w - tw) - 24 * D.vw) * dt; D.w += D.vw * dt;
+        D.vh += (-380 * (D.h - th) - 24 * D.vh) * dt; D.h += D.vh * dt;
+        D.vr += (-380 * (D.r - tr) - 26 * D.vr) * dt; D.r += D.vr * dt;
+        const morph = tw > 30 || th > 30;
+        drop.classList.toggle('morph', morph);
+        const sp = Math.hypot(pos.vx, pos.vy), st = morph ? 0 : Math.min(sp / 2200, .45), ang = Math.atan2(pos.vy, pos.vx) * 180 / Math.PI;
+        drop.style.width = D.w.toFixed(1) + 'px'; drop.style.height = D.h.toFixed(1) + 'px'; drop.style.borderRadius = Math.max(0, D.r).toFixed(1) + 'px';
+        drop.style.transform = `translate3d(${(pos.x - D.w / 2).toFixed(1)}px,${(pos.y - D.h / 2).toFixed(1)}px,0)` + (st > .01 ? ` rotate(${ang.toFixed(1)}deg) scale(${(1 + st).toFixed(3)},${(1 - st * .5).toFixed(3)}) rotate(${(-ang).toFixed(1)}deg)` : '');
+        /* label: under the free drop; on a morphed drop it perches on the top-right corner like a badge */
+        const k = Math.min(1, Math.max(0, (Math.max(D.w, D.h) - 30) / 30));
+        const tx_ = pos.x + D.w / 2 - 8 - k * 18, ty_ = pos.y + D.h / 2 + 6 - k * (D.h + 18);
+        tagEl.style.transform = `translate3d(${tx_.toFixed(1)}px,${ty_.toFixed(1)}px,0)`;
+        gRaf = cur >= 0 ? requestAnimationFrame(frame) : 0;
       };
+      const run = () => { if (!gRaf) { last = performance.now(); gRaf = requestAnimationFrame(frame); } };
       const choose = () => {
         const i = pick();
         if (i < 0 && cur >= 0 && !visible(steps[cur].el)) { steps[cur].el && steps[cur].el.classList.remove('ghost-on'); clearSel(); cur = -1; layer.classList.remove('on'); return; }
         if (i === cur || i < 0) return;
         if (cur >= 0 && steps[cur].el) steps[cur].el.classList.remove('ghost-on');
-        clearSel(); cur = i; phase = 'travel'; done = false; ghost.dataset.shape = 'arrow';
-        tag.textContent = steps[i].say; layer.classList.add('on');
+        clearSel(); cur = i; phase = 'travel'; done = false;
+        tag.textContent = steps[i].say; layer.classList.add('on'); run();
       };
-      gRaf = requestAnimationFrame(frame);
       this._cleanup.push(() => cancelAnimationFrame(gRaf));
       ghostFx = choose;
       setTimeout(choose, 1600);
@@ -2263,80 +2256,6 @@ sistemas  redes  ciberseguridad  automatización  ia
     /* ---------- Liquid Glass 2: refraction where the engine supports it ---------- */
     const brands = (navigator.userAgentData && navigator.userAgentData.brands || []).map(b => b.brand).join(' ');
     if (fine && /Chrom|Edge|Opera/.test(brands) && !matchMedia('(prefers-reduced-transparency: reduce)').matches) html.classList.add('lg-refract');
-
-    /* ---------- tap: a drop of glass where you press ---------- */
-    if (!reduce) on(document, 'pointerdown', (e) => {
-      const t = e.target.closest && e.target.closest('.btn, .nav-cta, .theme-btn, .present-btn, .burger, .chip, .pres-b, .top, .nav-list a, .fly a');
-      if (!t) return;
-      const d = document.createElement('span'); d.className = 'tap-drop'; d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
-      document.body.appendChild(d); setTimeout(() => d.remove(), 750);
-    }, { passive: true });
-
-    /* ---------- bubble pointer: glass drop that slides, stretches and morphs onto what you can press ---------- */
-    if (fine && !reduce) {
-      const b = document.createElement('div'); b.className = 'bubble'; b.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(b); html.classList.add('bubble-on');
-      this._cleanup.push(() => { b.remove(); html.classList.remove('bubble-on'); });
-      const HIT = 'a[href], button, [role="button"], summary, label[for], select, .chip, .badge, .lights span, [data-copy]';
-      const TXT = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]';
-      /* spring state: position, size, radius */
-      const S = { x: -100, y: -100, vx: 0, vy: 0, w: 22, h: 22, vw: 0, vh: 0, r: 11, vr: 0 };
-      let mx = -100, my = -100, target = null, tRect = null, raf = 0, last = 0, down = false, shown = false, mode = 'dot', scrolled = false;
-      const radiusOf = (el, w, h) => { const v = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; return Math.min(v ? v + 4 : 12, Math.min(w, h) / 2); };
-      const pick = (el) => {
-        if (!el || !el.closest) return null;
-        const t = el.closest(TXT); if (t) return { el: t, kind: 'beam' };
-        const h = el.closest(HIT); if (!h) return null;
-        const r = h.getBoundingClientRect();
-        return (r.width <= 380 && r.height <= 96 && r.width > 0) ? { el: h, kind: 'morph' } : null;
-      };
-      const setTarget = (p) => {
-        const el = p && p.el, kind = p ? p.kind : 'dot';
-        if (el === target && kind === mode) return;
-        target = el; mode = kind;
-        b.classList.toggle('morph', kind === 'morph'); b.classList.toggle('beam', kind === 'beam');
-      };
-      const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
-      const spring = (v, x, to, stiff, damp, dt) => { const a = -stiff * (x - to) - damp * v; v += a * dt; return [x + v * dt, v]; };
-      function step(now) {
-        const dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
-        if (scrolled) { scrolled = false; setTarget(pick(document.elementFromPoint(mx, my))); }
-        let tx = mx, ty = my, tw = 22, th = 22, tr = 11, ps = 1500, pd = 62;
-        if (down) { tw = th = 16; tr = 8; }
-        if (mode === 'morph' && target && target.isConnected) {
-          tRect = target.getBoundingClientRect();
-          const pad = 5, cx = tRect.left + tRect.width / 2, cy = tRect.top + tRect.height / 2;
-          tw = tRect.width + pad * 2; th = tRect.height + pad * 2; tr = radiusOf(target, tw, th);
-          tx = cx + (mx - cx) * .10; ty = cy + (my - cy) * .14;       /* leans toward the pointer, like iPadOS */
-          ps = 520; pd = 34;
-          if (down) { tw *= .96; th *= .94; }
-        } else if (mode === 'beam') { tw = 3; th = 24; tr = 1.5; ps = 2400; pd = 98; }
-        [S.x, S.vx] = spring(S.vx, S.x, tx, ps, pd, dt);
-        [S.y, S.vy] = spring(S.vy, S.y, ty, ps, pd, dt);
-        [S.w, S.vw] = spring(S.vw, S.w, tw, 460, 27, dt);
-        [S.h, S.vh] = spring(S.vh, S.h, th, 460, 27, dt);
-        [S.r, S.vr] = spring(S.vr, S.r, tr, 460, 30, dt);
-        /* liquid stretch: the drop elongates along its velocity when free */
-        const sp = Math.hypot(S.vx, S.vy), st = mode === 'dot' ? Math.min(sp / 2600, .42) : 0;
-        const ang = Math.atan2(S.vy, S.vx) * 180 / Math.PI;
-        b.style.width = S.w.toFixed(2) + 'px'; b.style.height = S.h.toFixed(2) + 'px'; b.style.borderRadius = Math.max(0, S.r).toFixed(2) + 'px';
-        b.style.transform = `translate3d(${(S.x - S.w / 2).toFixed(2)}px,${(S.y - S.h / 2).toFixed(2)}px,0)` + (st > .01 ? ` rotate(${ang.toFixed(1)}deg) scale(${(1 + st).toFixed(3)},${(1 - st * .55).toFixed(3)}) rotate(${(-ang).toFixed(1)}deg)` : '');
-        const rest = Math.abs(S.x - tx) + Math.abs(S.y - ty) + Math.abs(S.w - tw) + Math.abs(S.h - th) + Math.abs(S.r - tr) < .3 && sp + Math.abs(S.vw) + Math.abs(S.vh) < 2;
-        raf = rest ? 0 : requestAnimationFrame(step);
-      }
-      on(document, 'pointermove', (e) => {
-        if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-        mx = e.clientX; my = e.clientY;
-        if (!shown) { shown = true; S.x = mx; S.y = my; b.classList.add('show'); }
-        setTarget(pick(e.target)); kick();
-      }, { passive: true });
-      on(document, 'pointerdown', () => { down = true; kick(); }, { passive: true });
-      on(document, 'pointerup', () => { down = false; kick(); }, { passive: true });
-      on(document, 'mouseout', (e) => { if (!e.relatedTarget || e.relatedTarget.tagName === 'IFRAME') { shown = false; b.classList.remove('show'); } }, { passive: true });
-      on(window, 'blur', () => { shown = false; b.classList.remove('show'); });
-      on(window, 'scroll', () => { if (shown) { scrolled = true; kick(); } }, { passive: true });
-      this._cleanup.push(() => cancelAnimationFrame(raf));
-    }
 
     /* ---------- windows and cards lean toward the pointer ---------- */
     if (fine && !reduce) q('.mac.lift, .card.lift, .hob-win, .pj-monitor').forEach(el => {
