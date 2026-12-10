@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://borjacandeel.github.io/assets/projects/bcos/escritorio.webp">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://borjacandeel.github.io/#borja", "name": "Borja Candel", "alternateName": "Borja Candel Sancho", "url": "https://borjacandeel.github.io/", "image": "https://borjacandeel.github.io/assets/borja.webp", "jobTitle": "Técnico de Sistemas y Redes", "email": "mailto:borjacs07@gmail.com", "telephone": "+34611100616", "address": {"@type": "PostalAddress", "addressLocality": "Valencia", "addressCountry": "ES"}, "knowsAbout": ["Administración de sistemas", "Redes informáticas", "Ciberseguridad", "Virtualización", "Automatización", "Inteligencia artificial aplicada", "Proxmox VE", "Directorio Activo", "Cableado estructurado", "Arch Linux", "BC OS"], "sameAs": ["https://github.com/borjacandeel", "https://www.strava.com/athletes/122586797", "https://payhip.com/djborjacandel", "https://soundcloud.com/borjacandel"]}, {"@type": "WebSite", "@id": "https://borjacandeel.github.io/#web", "url": "https://borjacandeel.github.io/", "name": "Borja Candel", "inLanguage": "es", "publisher": {"@id": "https://borjacandeel.github.io/#borja"}}, {"@type": "SoftwareApplication", "name": "BC OS", "url": "https://borjacandeel.github.io/bcos/", "applicationCategory": "OperatingSystem", "operatingSystem": "Linux", "author": {"@id": "https://borjacandeel.github.io/#borja"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://borjacandeel.github.io/#borja", "name": "Borja Candel", "alternateName": "Borja Candel Sancho", "url": "https://borjacandeel.github.io/", "image": "https://borjacandeel.github.io/assets/borja.webp", "jobTitle": "Técnico de Sistemas y Redes", "email": "mailto:borjacs07@gmail.com", "telephone": "+34611100616", "address": {"@type": "PostalAddress", "addressLocality": "Alfafar", "addressRegion": "Valencia", "addressCountry": "ES"}, "knowsLanguage": ["es", "ca-valencia", "en"], "knowsAbout": ["Administración de sistemas", "Redes informáticas", "Ciberseguridad", "Virtualización", "Automatización", "Inteligencia artificial aplicada", "Proxmox VE", "Directorio Activo", "Veeam", "VLANs", "Cableado estructurado", "Arch Linux", "BC OS"], "sameAs": ["https://github.com/borjacandeel", "https://www.strava.com/athletes/122586797", "https://payhip.com/djborjacandel", "https://soundcloud.com/borjacandel"]}, {"@type": "WebSite", "@id": "https://borjacandeel.github.io/#web", "url": "https://borjacandeel.github.io/", "name": "Borja Candel", "inLanguage": "es", "publisher": {"@id": "https://borjacandeel.github.io/#borja"}}, {"@type": "SoftwareApplication", "name": "BC OS", "url": "https://borjacandeel.github.io/bcos/", "applicationCategory": "OperatingSystem", "operatingSystem": "Linux", "author": {"@id": "https://borjacandeel.github.io/#borja"}}]}</script>
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -154,6 +154,10 @@ img{display:block;max-width:100%;height:auto}
 /* education */
 .grid-edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px}
 .edu{display:flex;flex-direction:column;gap:6px}
+.other-job{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:32px;max-width:720px}
+.other-job h3{margin-top:14px;font-size:1.375rem;font-weight:600;letter-spacing:-.02em}
+.other-job p{font-size:1.0625rem;color:var(--label-2)}
+.other-job .oj-co{color:var(--label);font-weight:500}
 .edu .badge{align-self:flex-start}
 .edu .badge.live{background:rgba(52,199,89,.16);color:#176a2d}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .edu .badge.live{color:#32d74b}}:root[data-theme="dark"] .edu .badge.live{color:#32d74b}
@@ -901,15 +905,17 @@ sistemas  redes  ciberseguridad  automatización  ia
     <div class="about-grid" data-about>
       <figure class="portrait is-hidden" data-portrait><span class="studio" aria-hidden="true"></span><img alt="Retrato de Borja Candel" width="900" height="1237"></figure>
       <div class="about-copy">
-        <p data-words>Estudiante de <strong>Administración de Sistemas Informáticos en Red (ASIR)</strong> en IES Abastos (Valencia), con experiencia práctica en sistemas, redes y montaje de servidores en entornos profesionales reales.</p>
-        <p data-reveal>Formación en <strong>ciberseguridad</strong> y administración de sistemas, lo que permite abordar proyectos de infraestructura IT con visión integral que combina rendimiento, seguridad y escalabilidad.</p>
-        <p data-reveal>Trabajo habitual con <strong>automatización e inteligencia artificial aplicada</strong>: scripting, despliegues idempotentes, monitorización automatizada y modelos de lenguaje ejecutados en local para tareas de análisis y auditoría, sin que los datos salgan de la infraestructura.</p>
-        <p data-reveal>Persona <strong>responsable, resolutiva y con gran capacidad de aprendizaje</strong>. Preparado para soporte técnico, despliegue de infraestructuras, automatización y mantenimiento IT en entornos profesionales.</p>
+        <p data-words>Soy <strong>técnico de sistemas y redes</strong> y estoy cursando <strong>2.º de ASIR</strong> en IES Abastos (Valencia). He trabajado en Markha, en Sueca, en entornos reales para empresas.</p>
+        <p data-reveal>Me desenvuelvo bien tanto <strong>montando y configurando equipos</strong> como resolviendo incidencias sobre la marcha: redes, servidores, Active Directory, copias de seguridad, virtualización y auditorías de seguridad autorizadas.</p>
+        <p data-reveal>Uso la <strong>automatización</strong> en el día a día: scripts en Bash y Python, servicios con systemd y cron, monitorización con alertas y modelos de lenguaje ejecutados en local con Ollama, sin que los datos salgan de la infraestructura.</p>
+        <p data-reveal>Soy <strong>práctico</strong>, me gusta dejar las cosas funcionando y bien documentadas, y busco seguir creciendo como técnico de sistemas y redes en entornos reales.</p>
         <ul class="facts" data-reveal>
           <li class="chip">Permiso de conducir B</li>
           <li class="chip">Vehículo propio</li>
-          <li class="chip">Valencia · disponibilidad para desplazarse</li>
-          <li class="chip">Español / Valenciano</li>
+          <li class="chip">Alfafar / Valencia · disponibilidad para desplazarse</li>
+          <li class="chip">Español y valenciano nativos</li>
+          <li class="chip">Inglés B1-B2 (A2 certificado)</li>
+          <li class="chip">Objetivo: certificación eJPTv2</li>
         </ul>
       </div>
     </div>
@@ -932,7 +938,7 @@ sistemas  redes  ciberseguridad  automatización  ia
             <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span>
             <h3>Sistemas Operativos</h3>
           </div>
-          <ul class="chips"><li class="chip" style="--i:0;--bc:#0078D4"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-windows"></use></svg>Windows</li><li class="chip" style="--i:1;--bc:#0078D4"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-windows"></use></svg>Windows Server</li><li class="chip" style="--i:2;--bc:#FCC624"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-linux"></use></svg>Linux</li><li class="chip" style="--i:3;--bc:#8E8E93"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-macos"></use></svg>macOS</li></ul>
+          <ul class="chips"><li class="chip" style="--i:0;--bc:#0078D4"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-windows"></use></svg>Windows</li><li class="chip" style="--i:1;--bc:#0078D4"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-windows"></use></svg>Windows Server</li><li class="chip" style="--i:2;--bc:#FCC624"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-linux"></use></svg>Linux (Ubuntu, Debian)</li><li class="chip" style="--i:3;--bc:#8E8E93"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-macos"></use></svg>macOS</li></ul>
         </div>
       </article>
       <article class="mac lift" id="skill-2" data-reveal style="--tc:#34c759">
@@ -942,7 +948,7 @@ sistemas  redes  ciberseguridad  automatización  ia
             <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5" cy="19" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M12 7.5v5M12 12.5H5.5v4M12 12.5H18.5v4"></path></svg></span>
             <h3>Redes</h3>
           </div>
-          <ul class="chips"><li class="chip" style="--i:0">Routers &amp; Switches</li><li class="chip" style="--i:1">VLANs</li><li class="chip" style="--i:2">VPN</li><li class="chip" style="--i:3">Cableado Estructurado</li><li class="chip" style="--i:4">Config. &amp; Mantenimiento</li></ul>
+          <ul class="chips"><li class="chip" style="--i:0;--bc:#0078D4"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-windows"></use></svg>Active Directory</li><li class="chip" style="--i:1">DNS &amp; DHCP</li><li class="chip" style="--i:2">VLANs &amp; STP</li><li class="chip" style="--i:3">NAT</li><li class="chip" style="--i:4">VPN site-to-site</li><li class="chip" style="--i:5">Wi-Fi corporativo</li><li class="chip" style="--i:6">Switches gestionables</li><li class="chip" style="--i:7">Cableado Cat5e/Cat6</li></ul>
         </div>
       </article>
       <article class="mac lift" id="skill-3" data-reveal style="--tc:#ff9500">
@@ -952,7 +958,7 @@ sistemas  redes  ciberseguridad  automatización  ia
             <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16"></path></svg></span>
             <h3>Programación / Scripting</h3>
           </div>
-          <ul class="chips"><li class="chip" style="--i:0;--bc:#3776AB"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-python"></use></svg>Python</li><li class="chip" style="--i:1;--bc:#4EAA25"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-gnubash"></use></svg>Bash</li><li class="chip" style="--i:2;--bc:#F7DF1E"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-javascript"></use></svg>JavaScript</li><li class="chip" style="--i:3;--bc:#E34F26"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-html5"></use></svg>HTML/CSS</li><li class="chip" style="--i:4;--bc:#4479A1"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-mysql"></use></svg>SQL</li></ul>
+          <ul class="chips"><li class="chip" style="--i:0;--bc:#3776AB"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-python"></use></svg>Python</li><li class="chip" style="--i:1;--bc:#4EAA25"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-gnubash"></use></svg>Bash</li><li class="chip" style="--i:2;--bc:#F7DF1E"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-javascript"></use></svg>JavaScript</li><li class="chip" style="--i:3;--bc:#E34F26"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-html5"></use></svg>HTML5</li><li class="chip" style="--i:4;--bc:#4479A1"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-mysql"></use></svg>MySQL</li></ul>
         </div>
       </article>
       <article class="mac lift" id="skill-4" data-reveal style="--tc:#5856d6">
@@ -962,7 +968,7 @@ sistemas  redes  ciberseguridad  automatización  ia
             <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"></rect><rect x="13" y="3" width="8" height="8" rx="1.5"></rect><rect x="3" y="13" width="8" height="8" rx="1.5"></rect><rect x="13" y="13" width="8" height="8" rx="1.5"></rect></svg></span>
             <h3>Virtualización &amp; Contenedores</h3>
           </div>
-          <ul class="chips"><li class="chip" style="--i:0;--bc:#E57000"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-proxmox"></use></svg>Proxmox VE</li><li class="chip" style="--i:1;--bc:#607078"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-vmware"></use></svg>VMware</li><li class="chip" style="--i:2;--bc:#2F61B4"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-virtualbox"></use></svg>VirtualBox</li><li class="chip" style="--i:3;--bc:#2496ED"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-docker"></use></svg>Docker</li><li class="chip" style="--i:4">Parallels Desktop</li></ul>
+          <ul class="chips"><li class="chip" style="--i:0;--bc:#E57000"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-proxmox"></use></svg>Proxmox VE</li><li class="chip" style="--i:1;--bc:#607078"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-vmware"></use></svg>VMware</li><li class="chip" style="--i:2;--bc:#2F61B4"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-virtualbox"></use></svg>VirtualBox</li><li class="chip" style="--i:3;--bc:#2496ED"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-docker"></use></svg>Docker</li><li class="chip" style="--i:4">Parallels Desktop</li><li class="chip" style="--i:5">RAID</li><li class="chip" style="--i:6">iSCSI · NFS · SMB</li></ul>
         </div>
       </article>
       <article class="mac lift" id="skill-5" data-reveal style="--tc:#ff3b30">
@@ -972,7 +978,7 @@ sistemas  redes  ciberseguridad  automatización  ia
             <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6z"></path><path d="M9.5 12l1.8 1.8 3.4-3.6"></path></svg></span>
             <h3>Ciberseguridad</h3>
           </div>
-          <ul class="chips"><li class="chip" style="--i:0">Auditorías autorizadas</li><li class="chip" style="--i:1">Hardening</li><li class="chip" style="--i:2">CVSS 3.1</li><li class="chip" style="--i:3">Análisis TLS</li><li class="chip" style="--i:4">Firewall &amp; políticas</li><li class="chip" style="--i:5;--bc:#00B336"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-veeam"></use></svg>Copias de seguridad</li></ul>
+          <ul class="chips"><li class="chip" style="--i:0">Auditorías autorizadas</li><li class="chip" style="--i:1">Hardening</li><li class="chip" style="--i:2">CVSS 3.1</li><li class="chip" style="--i:3">Análisis TLS</li><li class="chip" style="--i:4">Firewall &amp; políticas</li><li class="chip" style="--i:5;--bc:#00B336"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-veeam"></use></svg>Veeam</li></ul>
         </div>
       </article>
       <article class="mac lift" id="skill-6" data-reveal style="--tc:#af52de">
@@ -992,7 +998,7 @@ sistemas  redes  ciberseguridad  automatización  ia
             <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"></rect><rect x="3" y="14" width="18" height="6" rx="1.5"></rect><path d="M7 7h.01M7 17h.01"></path></svg></span>
             <h3>Infraestructura &amp; Otros</h3>
           </div>
-          <ul class="chips"><li class="chip" style="--i:0;--bc:#8E8E93"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-synology"></use></svg>Sistemas NAS</li><li class="chip" style="--i:1">SAI/UPS</li><li class="chip" style="--i:2">Hardware</li><li class="chip" style="--i:3">Monitorización</li><li class="chip" style="--i:4">Ofimática</li></ul>
+          <ul class="chips"><li class="chip" style="--i:0;--bc:#8E8E93"><svg class="lg chip-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-synology"></use></svg>Synology NAS</li><li class="chip" style="--i:1">SAI/UPS</li><li class="chip" style="--i:2">Hardware</li><li class="chip" style="--i:3">BIOS/UEFI</li><li class="chip" style="--i:4">Servidores rack y torre</li><li class="chip" style="--i:5">Monitorización</li></ul>
         </div>
       </article>
     </div>
@@ -1147,6 +1153,12 @@ sistemas  redes  ciberseguridad  automatización  ia
       </div>
     </div>
     <p class="note" data-reveal><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5M12 7.6v.01"/></svg><span>Todo el trabajo de seguridad descrito se realiza de forma autorizada y en modo detección, nunca de explotación.</span></p>
+    <article class="card other-job" data-reveal>
+      <span class="badge">Otra experiencia</span>
+      <h3>Operario de traspaleta</h3>
+      <p class="oj-co">Eurofirms ETT, S.L.U. — Plataforma Steff, Los Olivos (Castellón)</p>
+      <p>Recogida de palets con traspaleta y descarga de camiones.</p>
+    </article>
   </div>
 </section>
 
@@ -1155,19 +1167,19 @@ sistemas  redes  ciberseguridad  automatización  ia
     <h2 class="sec-title" data-reveal>Educación</h2>
     <div class="grid-edu">
       <article class="card edu lift" data-reveal>
-        <span class="badge live">Cursando</span>
+        <span class="badge live">Cursando 2.º</span>
         <h3>Técnico Superior en ASIR</h3>
         <p>IES Abastos — Valencia</p>
-        <p>Administración de Sistemas Informáticos en Red</p>
+        <p>Administración de Sistemas Informáticos en Red · desde 2025</p>
       </article>
       <article class="card edu lift" data-reveal>
-        <span class="badge">2025</span>
+        <span class="badge">2023</span>
         <h3>Técnico Medio en SMR</h3>
         <p>Progresa Formación — Valencia</p>
         <p>Sistemas Microinformáticos y Redes</p>
       </article>
       <article class="card edu lift" data-reveal>
-        <span class="badge">2023</span>
+        <span class="badge">Finalizado</span>
         <h3>Graduado en ESO</h3>
         <p>Colegio María Inmaculada — Alfafar</p>
         <p>Educación Secundaria Obligatoria</p>
@@ -1328,7 +1340,7 @@ sistemas  redes  ciberseguridad  automatización  ia
       <a href="mailto:borjacs07@gmail.com" class="btn btn-primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>Enviar email</a>
       <a href="tel:+34611100616" class="btn btn-gray"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a13 13 0 006.5 6.5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A17 17 0 014.5 5.2 2 2 0 016.5 3z"/></svg>611 100 616</a>
     </div>
-    <p class="fine" data-reveal>Permiso B · Vehículo propio · Valencia</p>
+    <p class="fine" data-reveal>Permiso B · Vehículo propio · Alfafar (Valencia)</p>
   </div>
 </section>
 
@@ -1970,7 +1982,7 @@ sistemas  redes  ciberseguridad  automatización  ia
       { sel: '#skill-5 h3', act: 'select', say: 'Ciberseguridad' },
       { sel: '#experience .job h3', act: 'select', say: 'Markha' },
       { sel: '.xp-win .xp-term', act: 'hover', say: 'Terminal' },
-      { sel: '#education .badge.live', act: 'click', say: 'Cursando ASIR' },
+      { sel: '#education .badge.live', act: 'click', say: 'Cursando 2.º de ASIR' },
       { sel: '#proj-1 .pj-title', act: 'select', say: 'BC OS' },
       { sel: '#proj-2 .pj-term', act: 'hover', say: 'install.sh --check' },
       { sel: '.sc-player', act: 'hover', say: 'SoundCloud' },
