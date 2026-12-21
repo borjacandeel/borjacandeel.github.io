@@ -338,7 +338,6 @@ footer strong{color:var(--label);font-weight:600}
 .fly-lg{width:16px;height:16px;flex:none;fill:currentColor;color:var(--label-2);transition:color .2s}
 .fly a:hover .fly-lg{color:currentColor}
 .fly-tech a{white-space:nowrap}
-html:has(.nav.menu-open) .ghost-layer{opacity:0;transition:opacity .2s}
 .chip-lg{width:14px;height:14px;fill:currentColor;color:var(--label-2);transition:color .35s ease calc(var(--i,0) * 40ms)}
 .mac:hover .chip-lg{color:var(--bc,var(--label))}
 
@@ -581,21 +580,6 @@ html.cine{scroll-behavior:auto}
 }
 
 
-/* ===== ghost cursor: Borja driving the page ===== */
-.ghost-layer{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .5s ease}
-.ghost-layer.on{opacity:1}
-.ghost-tag{position:absolute;left:0;top:0;will-change:transform;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 6px;border-radius:999px;white-space:nowrap;font-size:.75rem;font-weight:600;letter-spacing:.01em;color:#fff;background:rgba(10,132,255,.55);-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.15),0 6px 18px rgba(10,132,255,.35)}
-.ghost-tag b{display:inline-grid;place-items:center;height:18px;padding:0 7px;border-radius:9px;background:rgba(255,255,255,.92);color:#0a84ff;font-weight:700}
-.ghost-tag em{font-style:normal}
-.ghost-sel i{position:absolute;border-radius:3px;background:rgba(10,132,255,.28);box-shadow:0 0 0 1px rgba(10,132,255,.12)}
-.ghost-drop{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;pointer-events:none;-webkit-backdrop-filter:blur(3px) saturate(180%) brightness(1.08);backdrop-filter:blur(3px) saturate(180%) brightness(1.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 6px 12px rgba(255,255,255,.35),0 6px 20px rgba(10,132,255,.35);animation:drop .85s var(--spring) forwards}
-@keyframes drop{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
-.ghost-on{transition:outline-color .3s}
-.ghostb{position:absolute;opacity:1!important;background:rgba(10,132,255,.10)!important}
-.ghostb:not(.morph){background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(10,132,255,.16) 60%,rgba(10,132,255,.28))!important}
-.present.idle .ghostb{opacity:1!important}
-.chip.ghost-on,.badge.ghost-on,.btn.ghost-on{border-radius:980px}
-@media (hover:none){.ghost-tag{font-size:.6875rem}}
 
 /* ===== Liquid Glass: specular light and a rim that catches the pointer ===== */
 :root{--lg-hi:rgba(255,255,255,.85);--lg-rim:rgba(255,255,255,.9);--lg-rim-lo:rgba(255,255,255,.08)}
@@ -609,8 +593,7 @@ html.cine{scroll-behavior:auto}
 .nav-cta:active,.theme-btn:active,.burger:active,.top:active{scale:1.08 .9}
 .nav-ind{box-shadow:inset 0 1px 0 var(--lg-hi),0 2px 8px rgba(0,0,0,.08);transition:transform .45s var(--spring),width .45s var(--spring),opacity .25s,scale .35s var(--spring)}
 .nav-ind.moving{scale:1.12 .78}
-@media (prefers-reduced-transparency:reduce){.nav::before,.nav::after,.top::before,.top::after{display:none}.ghost-tag{background:#0a84ff}}
-@media (prefers-reduced-motion:reduce){.ghost-layer{display:none}}
+@media (prefers-reduced-transparency:reduce){.nav::before,.nav::after,.top::before,.top::after{display:none}}
 
 /* ===== presentation mode ===== */
 .btn-present{background:var(--accent);color:#fff}
@@ -758,7 +741,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 .lg-refract .nav.menu-open,.lg-refract .nav.m-open{backdrop-filter:url(#lg-panel) blur(22px) saturate(200%)}
 .lg-refract .top{backdrop-filter:url(#lg-circle) blur(6px) saturate(200%) brightness(1.06)}
 .lg-refract .pres{backdrop-filter:url(#lg-panel) blur(12px) saturate(210%) brightness(1.05)}
-.lg-refract .toast,.lg-refract .ghost-tag{backdrop-filter:url(#lg-pill) blur(10px) saturate(210%)}
+.lg-refract .toast{backdrop-filter:url(#lg-pill) blur(10px) saturate(210%)}
 .pres::before,.toast::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,var(--lg-hi),transparent 40%);opacity:.45;mix-blend-mode:soft-light}
 .pres,.toast{isolation:isolate}
 /* tap: a drop of glass where you press */
@@ -1990,123 +1973,6 @@ sistemas  redes  ciberseguridad  automatización  ia
     on(window, 'touchstart', takeOver, { passive: true });
     on(window, 'resize', () => { if (html.classList.contains('present')) { stops = buildStops(); pi = Math.min(pi, stops.length - 1); } });
 
-    let ghostFx = () => {};
-    /* ---------- a ghost cursor walks through the page as you scroll, as if Borja were driving ---------- */
-    const CHOREO = [
-      { sel: '#hero .btn-primary', act: 'click', say: 'Contactar' },
-      { sel: '[data-words] strong', act: 'select', say: 'Seleccionando' },
-      { sel: '#about .stat .num', act: 'hover', say: 'Tecnologías' },
-      { sel: '#skill-4 .chip', act: 'click', say: 'Proxmox VE' },
-      { sel: '#skill-5 h3', act: 'select', say: 'Ciberseguridad' },
-      { sel: '#experience .job h3', act: 'select', say: 'Markha' },
-      { sel: '.xp-win .xp-term', act: 'hover', say: 'Terminal' },
-      { sel: '#education .badge.live', act: 'click', say: 'Cursando 2.º de ASIR' },
-      { sel: '#proj-1 .pj-title', act: 'select', say: 'BC OS' },
-      { sel: '#proj-2 .pj-term', act: 'hover', say: 'install.sh --check' },
-      { sel: '.sc-player', act: 'hover', say: 'SoundCloud' },
-      { sel: '.mail a', act: 'select', say: 'Mi email' },
-      { sel: '[data-copy]', act: 'click', say: 'Copiar' },
-    ];
-    if (!reduce) {
-      const layer = document.createElement('div');
-      layer.className = 'ghost-layer'; layer.setAttribute('aria-hidden', 'true');
-      layer.innerHTML = '<div class="ghost-sel"></div><div class="bubble show ghostb"></div><span class="ghost-tag"><b>Borja</b><em></em></span>';
-      document.body.appendChild(layer);
-      this._cleanup.push(() => layer.remove());
-      const drop = layer.querySelector('.ghostb'), tagEl = layer.querySelector('.ghost-tag'), tag = tagEl.querySelector('em'), selBox = layer.querySelector('.ghost-sel');
-      const steps = CHOREO.map(s_ => ({ ...s_, el: null }));
-      const resolve = () => steps.forEach(s_ => { s_.el = root.querySelector(s_.sel); });
-      resolve();
-      let cur = -1, phase = 'idle', t0 = 0, done = false;
-      /* a drop of water: position on a critically damped spring, size and corners on a bouncy one */
-      const pos = { x: innerWidth * 0.82, y: innerHeight * 0.75, vx: 0, vy: 0 };
-      const D = { w: 26, h: 26, r: 13, vw: 0, vh: 0, vr: 0 };
-      const W = 2 * Math.PI / 0.55;
-      const visible = (el) => { if (!el || !el.getClientRects().length) return null; const r = el.getBoundingClientRect(); return r.bottom > innerHeight * 0.12 && r.top < innerHeight * 0.82 && r.width > 0 ? r : null; };
-      const pick = () => {
-        let best = -1, bd = 1e9;
-        steps.forEach((s_, i) => { const r = visible(s_.el); if (!r) return; const d = Math.abs(r.top + r.height / 2 - innerHeight * 0.45); if (d < bd) { bd = d; best = i; } });
-        return best;
-      };
-      const textRects = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); return Array.from(rg.getClientRects()).filter(r => r.width > 2); };
-      const clearSel = () => { selBox.innerHTML = ''; };
-      const drawSel = (el, s) => {
-        const rects = textRects(el), total = rects.reduce((a, r) => a + r.width, 0);
-        let left = total * s, h = '', end = null;
-        rects.forEach(r => {
-          const w = Math.max(0, Math.min(r.width, left)); left -= r.width;
-          if (w > 0) { h += `<i style="left:${r.left}px;top:${r.top}px;width:${w}px;height:${r.height}px"></i>`; end = { x: r.left + w, y: r.top + r.height / 2 }; }
-        });
-        selBox.innerHTML = h;
-        return { start: rects[0] ? { x: rects[0].left, y: rects[0].top + rects[0].height / 2 } : null, end, rects };
-      };
-      const ripple = (x, y) => {
-        const d = document.createElement('span'); d.className = 'ghost-drop'; d.style.left = x + 'px'; d.style.top = y + 'px';
-        layer.appendChild(d); setTimeout(() => d.remove(), 900);
-      };
-      const radiusOf = (el) => { const v = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; return v ? v + 5 : 14; };
-      /* where the drop goes, and what shape it takes there */
-      const goal = () => {
-        const s_ = steps[cur]; if (!s_ || !s_.el) return null;
-        const r = s_.el.getBoundingClientRect();
-        if (s_.act === 'select') {
-          const sel = drawSel(s_.el, phase === 'select' ? Math.min(1, (performance.now() - t0) / 700) : done ? 1 : 0);
-          if (done && sel.rects.length === 1 && sel.rects[0].width < 560) { const q_ = sel.rects[0]; return { x: q_.left + q_.width / 2, y: q_.top + q_.height / 2, w: q_.width + 16, h: q_.height + 10, r: 12 }; }
-          if (phase === 'select' && sel.end) return sel.end;
-          if (done && sel.end) return { x: sel.end.x + 8, y: sel.end.y };
-          return sel.start ? { x: sel.start.x - 4, y: sel.start.y } : { x: r.left, y: r.top + r.height / 2 };
-        }
-        if (done && r.width <= 560 && r.height <= 120) return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width + 12, h: r.height + 12, r: radiusOf(s_.el) };
-        return { x: r.left + Math.min(r.width * 0.62, r.width - 6), y: r.top + r.height * 0.62 };
-      };
-      let last = performance.now(), gRaf = 0;
-      const frame = (now) => {
-        const dt = Math.min(0.033, (now - last) / 1000); last = now;
-        const g = goal();
-        let tw = 26, th = 26, tr = 13;
-        if (g) {
-          const ax = W * W * (g.x - pos.x) - 2 * W * pos.vx, ay = W * W * (g.y - pos.y) - 2 * W * pos.vy;
-          pos.vx += ax * dt; pos.vy += ay * dt; pos.x += pos.vx * dt; pos.y += pos.vy * dt;
-          if (g.w) { tw = g.w; th = g.h; tr = Math.min(g.r, Math.min(g.w, g.h) / 2); }
-          const dist = Math.hypot(g.x - pos.x, g.y - pos.y), s_ = steps[cur];
-          if (phase === 'travel' && dist < 3) {
-            if (s_.act === 'select') { phase = 'select'; t0 = now; }
-            else {
-              phase = 'hold'; done = true;
-              if (s_.act === 'click') ripple(pos.x, pos.y);
-              s_.el.classList.add('ghost-on');
-            }
-          }
-          if (phase === 'select' && now - t0 > 760) { phase = 'hold'; done = true; }
-        }
-        if (phase === 'select') { tw = 18; th = 30; tr = 9; }                 /* narrows into a caret while it selects */
-        D.vw += (-380 * (D.w - tw) - 24 * D.vw) * dt; D.w += D.vw * dt;
-        D.vh += (-380 * (D.h - th) - 24 * D.vh) * dt; D.h += D.vh * dt;
-        D.vr += (-380 * (D.r - tr) - 26 * D.vr) * dt; D.r += D.vr * dt;
-        const morph = tw > 30 || th > 30;
-        drop.classList.toggle('morph', morph);
-        const sp = Math.hypot(pos.vx, pos.vy), st = morph ? 0 : Math.min(sp / 2200, .45), ang = Math.atan2(pos.vy, pos.vx) * 180 / Math.PI;
-        drop.style.width = D.w.toFixed(1) + 'px'; drop.style.height = D.h.toFixed(1) + 'px'; drop.style.borderRadius = Math.max(0, D.r).toFixed(1) + 'px';
-        drop.style.transform = `translate3d(${(pos.x - D.w / 2).toFixed(1)}px,${(pos.y - D.h / 2).toFixed(1)}px,0)` + (st > .01 ? ` rotate(${ang.toFixed(1)}deg) scale(${(1 + st).toFixed(3)},${(1 - st * .5).toFixed(3)}) rotate(${(-ang).toFixed(1)}deg)` : '');
-        /* label: under the free drop; on a morphed drop it perches on the top-right corner like a badge */
-        const k = Math.min(1, Math.max(0, (Math.max(D.w, D.h) - 30) / 30));
-        const tx_ = pos.x + D.w / 2 - 8 - k * 18, ty_ = pos.y + D.h / 2 + 6 - k * (D.h + 18);
-        tagEl.style.transform = `translate3d(${tx_.toFixed(1)}px,${ty_.toFixed(1)}px,0)`;
-        gRaf = cur >= 0 ? requestAnimationFrame(frame) : 0;
-      };
-      const run = () => { if (!gRaf) { last = performance.now(); gRaf = requestAnimationFrame(frame); } };
-      const choose = () => {
-        const i = pick();
-        if (i < 0 && cur >= 0 && !visible(steps[cur].el)) { steps[cur].el && steps[cur].el.classList.remove('ghost-on'); clearSel(); cur = -1; layer.classList.remove('on'); return; }
-        if (i === cur || i < 0) return;
-        if (cur >= 0 && steps[cur].el) steps[cur].el.classList.remove('ghost-on');
-        clearSel(); cur = i; phase = 'travel'; done = false;
-        tag.textContent = steps[i].say; layer.classList.add('on'); run();
-      };
-      this._cleanup.push(() => cancelAnimationFrame(gRaf));
-      ghostFx = choose;
-      setTimeout(choose, 1600);
-    }
 
     /* ---------- words light up as the paragraph is read ---------- */
     const wordsP = root.querySelector('[data-words]');
@@ -2350,7 +2216,7 @@ sistemas  redes  ciberseguridad  automatización  ia
         ring.style.strokeDashoffset = String(138.2 * (1 - (max > 0 ? Math.min(1, scrollY / max) : 0)));
         edge && edge.classList.toggle('on', scrollY > 24);
         nav && nav.classList.toggle('compact', scrollY > 60);
-        if (z(zoneEls.hero)) heroFx(); if (z(zoneEls.stSec)) statementFx(); if (z(zoneEls.routeWrap)) routeFx(); if (z(zoneEls.wordsP)) wordsFx(); if (z(zoneEls.xp)) xpFx(); if (z(zoneEls.por)) portraitFx(); riseFx(); if (z(zoneEls.outro)) outroFx(); ghostFx(); if (z(zoneEls.pjShow)) pjFx();
+        if (z(zoneEls.hero)) heroFx(); if (z(zoneEls.stSec)) statementFx(); if (z(zoneEls.routeWrap)) routeFx(); if (z(zoneEls.wordsP)) wordsFx(); if (z(zoneEls.xp)) xpFx(); if (z(zoneEls.por)) portraitFx(); riseFx(); if (z(zoneEls.outro)) outroFx(); if (z(zoneEls.pjShow)) pjFx();
         markActive();
       });
     };
