@@ -375,15 +375,15 @@ footer strong{color:var(--label);font-weight:600}
 .xp-view{position:relative;flex:1;overflow:hidden;background:var(--card)}
 .xp-glow{position:absolute;left:50%;top:40%;width:70%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:var(--xc,#007aff);opacity:.18;filter:blur(70px);transition:background-color .7s ease}
 .xp-arts{position:absolute;left:50%;top:40%;width:min(34%,220px);aspect-ratio:1;transform:translate(-50%,-50%)}
-.xp-art{position:absolute;inset:0;width:100%;height:100%;color:var(--label);opacity:0;transform:scale(.86);filter:blur(6px);transition:opacity .35s ease,transform .7s var(--spring),filter .4s ease}
+.xp-art{position:absolute;inset:0;width:100%;height:100%;color:var(--label);opacity:0;transform:scale(.86);filter:blur(6px);transition:opacity .22s ease,transform .45s var(--spring),filter .25s ease}
 .xp-art.on{opacity:1;transform:none;filter:none}
 .xp-art>*{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 0s}
-.xp-art.on>*{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1)}
-.xp-art.on>:nth-child(2){transition-delay:.12s}.xp-art.on>:nth-child(3){transition-delay:.24s}.xp-art.on>:nth-child(4){transition-delay:.36s}.xp-art.on>:nth-child(5){transition-delay:.48s}
+.xp-art.on>*{stroke-dashoffset:0;transition:stroke-dashoffset .6s cubic-bezier(.65,0,.35,1)}
+.xp-art.on>:nth-child(2){transition-delay:.06s}.xp-art.on>:nth-child(3){transition-delay:.12s}.xp-art.on>:nth-child(4){transition-delay:.18s}.xp-art.on>:nth-child(5){transition-delay:.24s}
 .xp-sets{position:absolute;left:0;right:0;bottom:7%;display:flex;justify-content:center}
 .xp-set{position:absolute;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:88%;pointer-events:none}
 .xp-set>*{opacity:0;transform:translateY(12px) scale(.9);filter:blur(5px);transition:opacity .2s ease,transform .3s var(--spring),filter .2s}
-.xp-set.on>*{opacity:1;transform:none;filter:none;transition:opacity .4s ease calc(var(--k) * 70ms + 250ms),transform .6s var(--spring) calc(var(--k) * 70ms + 250ms),filter .4s ease calc(var(--k) * 70ms + 250ms)}
+.xp-set.on>*{opacity:1;transform:none;filter:none;transition:opacity .28s ease calc(var(--k) * 45ms + 110ms),transform .42s var(--spring) calc(var(--k) * 45ms + 110ms),filter .28s ease calc(var(--k) * 45ms + 110ms)}
 .xp-set .xp-logo{padding:9px 15px 9px 11px;font-size:.875rem;background:var(--bg)}
 .xp-set .xp-logo svg{width:20px;height:20px}
 .xp-set .xp-tag{padding:9px 14px;font-size:.875rem;background:var(--fill)}
@@ -1922,23 +1922,48 @@ sistemas  redes  ciberseguridad  automatización  ia
     const xpArts = q('[data-art]'), xpSets = q('[data-set]');
     const xpTitle = root.querySelector('[data-xp-title]'), xpCount = root.querySelector('[data-xp-count]');
     const xpBar = root.querySelector('[data-xp-bar]'), xpTerm = root.querySelector('[data-xp-term]');
-    let xpNow = -1, typeT = 0;
+    let xpNow = -1, typeT = 0, typeRaf = 0;
     const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const typeLog = (i) => {
-      clearTimeout(typeT);
+      clearTimeout(typeT); cancelAnimationFrame(typeRaf);
       if (!xpTerm) return;
       const n = String(i + 1).padStart(2, '0');
       const tags = (xpSteps[i].getAttribute('data-lines') || '').split('|');
-      const rows = [`<span class="p">~ %</span> markha run tarea-${n}`]
-        .concat(tags.map((t, k) => `<span class="dim">[${k + 1}/${tags.length}]</span> ${esc(t)} ${'.'.repeat(Math.max(2, 22 - t.length))} <span class="ok">ok</span>`))
-        .concat(['<span class="ok">✓ completado</span>']);
-      if (reduce) { xpTerm.innerHTML = rows.join('\n'); return; }
-      let k = 0;
-      const step = () => {
-        xpTerm.innerHTML = rows.slice(0, k).join('\n') + (k < rows.length ? (k ? '\n' : '') + '<span class="cur"></span>' : '');
-        if (k++ < rows.length) typeT = setTimeout(step, k === 1 ? 260 : 150);
+      const rows = [[['p', '~ %', 0], ['', ' markha run tarea-' + n, 22]]]
+        .concat(tags.map((t, k) => [['dim', `[${k + 1}/${tags.length}]`, 0], ['', ` ${t} ${'.'.repeat(Math.max(2, 22 - t.length))} `, 7], ['ok', 'ok', 0]]))
+        .concat([[['ok', '✓ completado', 0]]]);
+      const units = [];
+      let at = 120;
+      rows.forEach((row, r) => {
+        if (r === 1) at += 140; else if (r) at += 55;
+        row.forEach(([c, txt, ms], s_) => {
+          if (!ms) { units.push({ r, s_, c, txt, at }); if (c === 'ok' && r < rows.length - 1) at += 40; return; }
+          for (const ch of txt) { units.push({ r, s_, c, txt: ch, at }); at += ms; }
+        });
+      });
+      const draw = (upto) => {
+        const lines = [];
+        for (let u = 0; u < upto; u++) {
+          const x = units[u];
+          if (!lines[x.r]) lines[x.r] = [];
+          const segs = lines[x.r], last = segs[segs.length - 1];
+          if (last && last.s_ === x.s_) last.t += x.txt; else segs.push({ s_: x.s_, c: x.c, t: x.txt });
+        }
+        let out = lines.map(segs => segs.map(g => g.c ? `<span class="${g.c}">${esc(g.t)}</span>` : esc(g.t)).join('')).join('\n');
+        if (upto < units.length) out += '<span class="cur"></span>';
+        xpTerm.innerHTML = out;
       };
-      step();
+      if (reduce) { draw(units.length); return; }
+      const t0 = performance.now();
+      let shown = -1;
+      const tick = (now) => {
+        const el = now - t0;
+        let upto = shown < 0 ? 0 : shown;
+        while (upto < units.length && units[upto].at <= el) upto++;
+        if (upto !== shown) { shown = upto; draw(upto); }
+        if (upto < units.length) typeRaf = requestAnimationFrame(tick);
+      };
+      typeRaf = requestAnimationFrame(tick);
     };
     const xpSet = (i) => {
       if (i === xpNow) return;
@@ -1961,7 +1986,7 @@ sistemas  redes  ciberseguridad  automatización  ia
       xpSteps.forEach((s, k) => { if (rect(s).top < mid) best = k; });
       xpSet(best);
     };
-    this._cleanup.push(() => clearTimeout(typeT));
+    this._cleanup.push(() => { clearTimeout(typeT); cancelAnimationFrame(typeRaf); });
 
     const term = root.querySelector('[data-term]');
     if (term && !reduce) {
