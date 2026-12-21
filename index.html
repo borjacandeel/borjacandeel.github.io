@@ -1922,24 +1922,19 @@ sistemas  redes  ciberseguridad  automatización  ia
     const xpArts = q('[data-art]'), xpSets = q('[data-set]');
     const xpTitle = root.querySelector('[data-xp-title]'), xpCount = root.querySelector('[data-xp-count]');
     const xpBar = root.querySelector('[data-xp-bar]'), xpTerm = root.querySelector('[data-xp-term]');
-    let xpNow = -1, typeT = 0, typeRaf = 0;
+    let xpNow = -1;
     const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const typeLog = (i) => {
-      clearTimeout(typeT); cancelAnimationFrame(typeRaf);
-      if (!xpTerm) return;
-      const n = String(i + 1).padStart(2, '0');
-      const tags = (xpSteps[i].getAttribute('data-lines') || '').split('|');
-      const rows = [[['p', '~ %', 0], ['', ' markha run tarea-' + n, 22]]]
-        .concat(tags.map((t, k) => [['dim', `[${k + 1}/${tags.length}]`, 0], ['', ` ${t} ${'.'.repeat(Math.max(2, 22 - t.length))} `, 7], ['ok', 'ok', 0]]))
-        .concat([[['ok', '✓ completado', 0]]]);
+    const typeOut = (el, rows, tail) => {
       const units = [];
-      let at = 120;
+      let at = 0;
       rows.forEach((row, r) => {
-        if (r === 1) at += 140; else if (r) at += 55;
-        row.forEach(([c, txt, ms], s_) => {
-          if (!ms) { units.push({ r, s_, c, txt, at }); if (c === 'ok' && r < rows.length - 1) at += 40; return; }
-          for (const ch of txt) { units.push({ r, s_, c, txt: ch, at }); at += ms; }
+        at += row.gap || 0;
+        row.segs.forEach(([c, txt, ms, after], s_) => {
+          if (!ms) units.push({ r, s_, c, txt, at });
+          else for (const ch of txt) { units.push({ r, s_, c, txt: ch, at }); at += ms; }
+          at += after || 0;
         });
+        if (!row.segs.length) units.push({ r, s_: 0, c: '', txt: '', at });
       });
       const draw = (upto) => {
         const lines = [];
@@ -1950,20 +1945,31 @@ sistemas  redes  ciberseguridad  automatización  ia
           if (last && last.s_ === x.s_) last.t += x.txt; else segs.push({ s_: x.s_, c: x.c, t: x.txt });
         }
         let out = lines.map(segs => segs.map(g => g.c ? `<span class="${g.c}">${esc(g.t)}</span>` : esc(g.t)).join('')).join('\n');
-        if (upto < units.length) out += '<span class="cur"></span>';
-        xpTerm.innerHTML = out;
+        out += upto < units.length ? '<span class="cur"></span>' : (tail || '');
+        el.innerHTML = out;
       };
-      if (reduce) { draw(units.length); return; }
+      if (reduce) { draw(units.length); return () => {}; }
+      let raf = 0, shown = -1;
       const t0 = performance.now();
-      let shown = -1;
       const tick = (now) => {
-        const el = now - t0;
         let upto = shown < 0 ? 0 : shown;
-        while (upto < units.length && units[upto].at <= el) upto++;
+        while (upto < units.length && units[upto].at <= now - t0) upto++;
         if (upto !== shown) { shown = upto; draw(upto); }
-        if (upto < units.length) typeRaf = requestAnimationFrame(tick);
+        if (upto < units.length) raf = requestAnimationFrame(tick);
       };
-      typeRaf = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(raf);
+    };
+    let stopLog = () => {};
+    const typeLog = (i) => {
+      stopLog();
+      if (!xpTerm) return;
+      const n = String(i + 1).padStart(2, '0');
+      const tags = (xpSteps[i].getAttribute('data-lines') || '').split('|');
+      const rows = [{ gap: 120, segs: [['p', '~ %', 0], ['', ' markha run tarea-' + n, 22]] }]
+        .concat(tags.map((t, k) => ({ gap: k ? 55 : 140, segs: [['dim', `[${k + 1}/${tags.length}]`, 0], ['', ` ${t} ${'.'.repeat(Math.max(2, 22 - t.length))} `, 7], ['ok', 'ok', 0, 40]] })))
+        .concat([{ gap: 15, segs: [['ok', '✓ completado', 0]] }]);
+      stopLog = typeOut(xpTerm, rows);
     };
     const xpSet = (i) => {
       if (i === xpNow) return;
@@ -1986,24 +1992,22 @@ sistemas  redes  ciberseguridad  automatización  ia
       xpSteps.forEach((s, k) => { if (rect(s).top < mid) best = k; });
       xpSet(best);
     };
-    this._cleanup.push(() => { clearTimeout(typeT); cancelAnimationFrame(typeRaf); });
+    this._cleanup.push(() => stopLog());
 
     const term = root.querySelector('[data-term]');
     if (term && !reduce) {
       const script = [['whoami', 'borja candel'], ['cat rol.txt', 'Técnico de Sistemas y Redes · Estudiante de ASIR'], ['ls habilidades/', 'sistemas  redes  ciberseguridad  automatización  ia']];
-      let out = '', si = 0, ci = 0, tt = 0;
-      const P = '<span class="p">~ %</span> ';
-      const draw = (tail) => { term.innerHTML = out + tail; };
-      const tick = () => {
-        if (si >= script.length) { draw(P + '<span class="cur"></span>'); return; }
-        const [cmd, res] = script[si];
-        if (ci <= cmd.length) { draw(P + esc(cmd.slice(0, ci)) + '<span class="cur"></span>'); ci++; tt = setTimeout(tick, ci === 1 ? 420 : 55 + Math.random() * 45); return; }
-        out += P + esc(cmd) + '\n' + esc(res) + '\n'; si++; ci = 0; draw(''); tt = setTimeout(tick, 380);
-      };
-      draw(P + '<span class="cur"></span>');
-      startTerm = () => { tt = setTimeout(tick, 350); };
-      if (!html.classList.contains('cine')) tt = setTimeout(tick, 1100);
-      this._cleanup.push(() => clearTimeout(tt));
+      const rows = [];
+      script.forEach(([cmd, res], k) => {
+        rows.push({ gap: k ? 260 : 0, segs: [['p', '~ %', 0, k ? 0 : 280], ['', ' ' + cmd, 26]] });
+        rows.push({ gap: 130, segs: [['', res, 0]] });
+      });
+      let tt = 0, stopHero = () => {};
+      term.innerHTML = '<span class="p">~ %</span> <span class="cur"></span>';
+      const go = () => { stopHero = typeOut(term, rows, '\n<span class="p">~ %</span> <span class="cur"></span>'); };
+      startTerm = () => { tt = setTimeout(go, 200); };
+      if (!html.classList.contains('cine')) tt = setTimeout(go, 700);
+      this._cleanup.push(() => { clearTimeout(tt); stopHero(); });
     }
 
     const pImg = root.querySelector('[data-portrait] img');
@@ -2056,30 +2060,19 @@ sistemas  redes  ciberseguridad  automatización  ia
     const dt = root.querySelector('[data-dotterm]'), dout = root.querySelector('[data-dotout]');
     if (dt && dout) {
       const lines = (dt.getAttribute('data-lines') || '').split('|');
-      const head = '<span class="p">~/.dotfiles ❯</span> ./install.sh --check\n<span class="hd">Autotest de configuraciones</span>\n';
-      const all = () => head + lines.map(l => `<span class="ok">✔</span> ${l}`).join('\n') + '\n\n<span class="ok">Todo listo.</span> <span class="p">~/.dotfiles ❯</span> <span class="cur"></span>';
-      if (reduce) dout.innerHTML = all();
+      const rows = [{ segs: [['p', '~/.dotfiles ❯', 0, 220], ['', ' ./install.sh --check', 24]] }, { gap: 200, segs: [['hd', 'Autotest de configuraciones', 0]] }]
+        .concat(lines.map((l, k) => ({ gap: k ? 60 : 120, segs: [['ok', '✔', 0], ['', ' ' + l, 6]] })));
+      const tail = '\n\n<span class="ok">Todo listo.</span> <span class="p">~/.dotfiles ❯</span> <span class="cur"></span>';
+      if (reduce) typeOut(dout, rows, tail);
       else {
-        let dtT = 0;
+        let stopDot = () => {};
         const dio = new IntersectionObserver(([en]) => {
           if (!en.isIntersecting) return;
           dio.disconnect();
-          const cmd = './install.sh --check';
-          let k = 0, n = 0;
-          const typeCmd = () => {
-            dout.innerHTML = `<span class="p">~/.dotfiles ❯</span> ${cmd.slice(0, k)}<span class="cur"></span>`;
-            if (k++ < cmd.length) { dtT = setTimeout(typeCmd, 45 + Math.random() * 40); return; }
-            dtT = setTimeout(showLines, 500);
-          };
-          const showLines = () => {
-            dout.innerHTML = head + lines.slice(0, n).map(l => `<span class="ok">✔</span> ${l}`).join('\n') + (n < lines.length ? '\n<span class="cur"></span>' : '');
-            if (n++ < lines.length) { dtT = setTimeout(showLines, 260); return; }
-            dout.innerHTML = all();
-          };
-          typeCmd();
+          stopDot = typeOut(dout, rows, tail);
         }, { threshold: 0.4 });
         dio.observe(dt);
-        this._cleanup.push(() => { dio.disconnect(); clearTimeout(dtT); });
+        this._cleanup.push(() => { dio.disconnect(); stopDot(); });
       }
     }
 
