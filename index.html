@@ -488,7 +488,7 @@ footer strong{color:var(--label);font-weight:600}
 .statement{display:none}
 .cine .statement{display:block;position:relative;height:340vh}
 .statement-sticky{position:sticky;top:0;height:100vh;height:100lvh;display:grid;place-items:center;overflow:hidden}
-.st{grid-area:1/1;margin:0;padding:0 24px;text-align:center;font-size:clamp(44px,10.5vw,190px);font-weight:800;line-height:1;letter-spacing:-.055em;opacity:0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;will-change:transform,opacity,filter}
+.st{grid-area:1/1;margin:0;padding:.04em 24px .18em;text-align:center;font-size:clamp(44px,10.5vw,190px);font-weight:800;line-height:1;letter-spacing:-.055em;opacity:0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;will-change:transform,opacity,filter}
 .st-1{background-image:linear-gradient(100deg,#0a84ff 10%,#5e5ce6 90%)}
 .st-2{background-image:linear-gradient(100deg,#30d158 10%,#64d2ff 90%)}
 .st-3{background-image:linear-gradient(100deg,#ff9f0a 10%,#ff375f 90%)}
@@ -652,7 +652,7 @@ background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filt
 .pj-eyebrow{font-size:.9375rem;font-weight:600;color:var(--label-2);letter-spacing:.01em}
 .pj-title{margin-top:6px;font-size:clamp(48px,8vw,96px);font-weight:800;line-height:1;letter-spacing:-.05em;background:linear-gradient(100deg,var(--label) 30%,#5e8bff 50%,var(--label) 70%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:background-position 1.4s var(--spring)}
 .pj-head:hover .pj-title{background-position:0 0}
-.pj-tag{margin-top:10px;font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#2f7bff,#bf5af2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.pj-tag{margin-top:10px;padding-bottom:.12em;font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#2f7bff,#bf5af2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .pj-tag-rose{background-image:linear-gradient(90deg,#eb6f92,#c4a7e7,#9ccfd8)}
 .pj-lede{margin-top:16px;font-size:1.125rem;line-height:1.55;color:var(--label-2)}
 .pj-lede strong{color:var(--label);font-weight:600}
@@ -768,6 +768,7 @@ kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 
 /* hero light follows the pointer */
 .hero-sticky::before{translate:var(--hx,0px) var(--hy,0px);transition:translate 1.2s var(--spring)}
 /* section titles: a soft light passes once they have risen */
+.sec-title .tw>span{padding-bottom:.14em;margin-bottom:-.14em}
 .sec-title.title-in .tw>span{background:linear-gradient(100deg,var(--label) 40%,color-mix(in srgb,var(--accent) 70%,var(--label)) 50%,var(--label) 60%) 120% 0/260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:titlelight 1.6s ease calc(var(--w) * 70ms + .5s) both}
 @keyframes titlelight{from{background-position:120% 0}to{background-position:-20% 0}}
 @media (prefers-reduced-motion:reduce){[data-clip]{clip-path:none}[data-clip] img{transform:none}.mac.lift,.card.lift,.hob-win{transform:none!important}.sec-title.title-in .tw>span{animation:none;-webkit-text-fill-color:currentColor}.tap-drop{display:none}}

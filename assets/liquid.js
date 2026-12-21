@@ -1,7 +1,5 @@
-/* Liquid Glass pointer — Borja Candel
-   A drop of glass replaces the cursor: it slides on springs, stretches with speed
-   and morphs into the shape of whatever you can press (like the iPadOS pointer).
-   Also: refraction filters, glass drops on tap and optional magnetic buttons.
+/* Liquid Glass — Borja Candel
+   Refraction filters, glass drops on tap and optional magnetic buttons.
    Options on the <script> tag: data-magnetic=".btn, ..." (selectors that lean toward the pointer). */
 (function () {
   'use strict';
@@ -21,32 +19,12 @@
 
   /* ---- styles ---- */
   var css = ''
-    + 'html.bubble-on,html.bubble-on *{cursor:none!important}'
-    + '.bubble{position:fixed;left:0;top:0;z-index:2147483000;width:22px;height:22px;border-radius:11px;pointer-events:none;contain:layout style;will-change:transform,width,height;opacity:0;transition:opacity .25s ease,background-color .3s ease,box-shadow .3s ease;'
     + 'background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(1.5px) saturate(190%) brightness(1.1);backdrop-filter:blur(1.5px) saturate(190%) brightness(1.1);'
     + 'box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 0 0 1.6px rgba(0,0,0,.12),inset 0 5px 8px rgba(255,255,255,.5),inset 0 -4px 7px rgba(0,0,0,.07),0 3px 12px rgba(0,0,0,.18)}'
-    + '.bubble::after{content:"";position:absolute;left:20%;top:10%;width:44%;height:28%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(255,255,255,0));opacity:.85;transition:opacity .3s}'
-    + '.bubble.show{opacity:1}'
-    + '.bubble.morph{background:rgba(127,127,127,.10);-webkit-backdrop-filter:saturate(170%) brightness(1.06);backdrop-filter:saturate(170%) brightness(1.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),inset 0 0 0 1.4px rgba(0,0,0,.06),inset 0 8px 16px rgba(255,255,255,.22),0 6px 22px rgba(0,0,0,.14)}'
-    + '.bubble.morph::after{opacity:.3}'
-    + '.bubble.beam{background:var(--accent,#0a84ff);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.bubble.beam::after{opacity:0}'
-    + '.lg-refract .bubble{backdrop-filter:url(#lg-circle) blur(1px) saturate(190%) brightness(1.1)}'
-    + '.lg-refract .bubble.morph{backdrop-filter:url(#lg-pill) saturate(170%) brightness(1.06)}'
-    + '.lg-refract .bubble.beam{backdrop-filter:none}'
-    + '.lg-refract .bubble.morph.flat,.bubble.morph.flat{-webkit-backdrop-filter:saturate(160%) brightness(1.08);backdrop-filter:saturate(160%) brightness(1.08)}.bubble.morph.flat::after{opacity:0}'
-    /* dark: a clear ring of light instead of a grey marble */
-    + ':root[data-theme="dark"] .bubble{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(1px) saturate(200%) brightness(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 4px 7px rgba(255,255,255,.28),inset 0 -3px 6px rgba(255,255,255,.12),0 0 14px rgba(255,255,255,.10),0 3px 10px rgba(0,0,0,.4)}'
-    + ':root[data-theme="dark"] .bubble.morph{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 8px 16px rgba(255,255,255,.12),0 6px 22px rgba(0,0,0,.4)}'
-    + '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bubble{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(1px) saturate(200%) brightness(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 4px 7px rgba(255,255,255,.28),inset 0 -3px 6px rgba(255,255,255,.12),0 0 14px rgba(255,255,255,.10),0 3px 10px rgba(0,0,0,.4)}'
-    + ':root:not([data-theme="light"]) .bubble.morph{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 8px 16px rgba(255,255,255,.12),0 6px 22px rgba(0,0,0,.4)}}'
-    + '.lg-refract:root[data-theme="dark"] .bubble:not(.morph):not(.beam){backdrop-filter:url(#lg-circle) blur(1px) saturate(200%) brightness(1.5)}'
-    + '@media (prefers-color-scheme:dark){.lg-refract:root:not([data-theme="light"]) .bubble:not(.morph):not(.beam){backdrop-filter:url(#lg-circle) blur(1px) saturate(200%) brightness(1.5)}}'
-    + '.present.idle .bubble{opacity:0}'
     + '.tap-drop{position:fixed;z-index:2147482990;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;-webkit-backdrop-filter:blur(2px) saturate(190%) brightness(1.1);backdrop-filter:blur(2px) saturate(190%) brightness(1.1);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.8),inset 0 8px 14px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.12);animation:tapdrop .7s cubic-bezier(.2,.9,.3,1.2) forwards}'
     + '.lg-refract .tap-drop{backdrop-filter:url(#lg-circle) blur(1px) saturate(190%) brightness(1.1)}'
     + '@keyframes tapdrop{from{opacity:1;transform:scale(.3)}60%{opacity:.9}to{opacity:0;transform:scale(1.25)}}'
     + '.lq-mag{transition:translate .5s cubic-bezier(.2,.9,.3,1.15)}.lq-mag.lq-pull{transition:translate .12s ease-out}'
-    + '@media (prefers-reduced-transparency:reduce){.bubble,.bubble.morph{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(10,132,255,.25)}}';
   if (!d.getElementById('liquid-css')) { var st = d.createElement('style'); st.id = 'liquid-css'; st.textContent = css; d.head.appendChild(st); }
 
   if (reduce) return;
@@ -70,74 +48,4 @@
     b.addEventListener('pointerleave', function () { b.classList.remove('lq-pull'); b.style.translate = ''; });
   });
 
-  /* ---- the bubble ---- */
-  var b = d.createElement('div'); b.className = 'bubble'; b.setAttribute('aria-hidden', 'true');
-  d.body.appendChild(b); html.classList.add('bubble-on');
-  var HIT = 'a[href], button, [role="button"], summary, label[for], select, .chip, .badge, [data-copy]';
-  var TXT = 'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"]';
-  var S = { x: -100, y: -100, vx: 0, vy: 0, w: 22, h: 22, vw: 0, vh: 0, r: 11, vr: 0 };
-  var mx = -100, my = -100, target = null, clipEl = null, rad = 12, raf = 0, last = 0, down = false, shown = false, mode = 'dot', scrolled = false;
-
-  function pick(el) {
-    if (!el || !el.closest) return null;
-    var t = el.closest(TXT); if (t) return { el: t, kind: 'beam' };
-    var h = el.closest(HIT); if (!h) return null;
-    var r = h.getBoundingClientRect();
-    return (r.width > 0 && r.width <= 380 && r.height <= 96) ? { el: h, kind: 'morph' } : null;
-  }
-  function clipper(el) { /* nearest ancestor that clips, so the drop never spills out of a bar */
-    for (var p = el.parentElement; p && p !== d.body; p = p.parentElement) {
-      var o = getComputedStyle(p); if (o.overflowX !== 'visible' || o.overflowY !== 'visible') return p;
-    }
-    return null;
-  }
-  function setTarget(p) {
-    var el = p && p.el, kind = p ? p.kind : 'dot';
-    if (el === target && kind === mode) return;
-    target = el; mode = kind;
-    if (kind === 'morph') { clipEl = clipper(el); var v = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; rad = v ? v + 4 : 12; }
-    b.classList.toggle('morph', kind === 'morph'); b.classList.toggle('beam', kind === 'beam');
-    b.classList.toggle('flat', kind === 'morph' && !!clipEl);         /* inside a glass bar: highlight only, no lens */
-  }
-  function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
-  function spring(v, x, to, k, c, dt) { v += (-k * (x - to) - c * v) * dt; return [x + v * dt, v]; }
-  function step(now) {
-    var dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
-    if (scrolled) { scrolled = false; setTarget(pick(d.elementFromPoint(mx, my))); }
-    var tx = mx, ty = my, tw = 22, th = 22, tr = 11, ps = 1500, pd = 62;
-    if (down) { tw = th = 16; tr = 8; }
-    if (mode === 'morph' && target && target.isConnected) {
-      var R = target.getBoundingClientRect(), L = R.left, T = R.top, Rr = R.right, B = R.bottom;
-      if (clipEl) { var C = clipEl.getBoundingClientRect(); L = Math.max(L, C.left + 2); T = Math.max(T, C.top + 2); Rr = Math.min(Rr, C.right - 2); B = Math.min(B, C.bottom - 2); }
-      var pad = clipEl ? 3 : 5, w = Math.max(8, Rr - L), h = Math.max(8, B - T), cx = L + w / 2, cy = T + h / 2;
-      tw = w + pad * 2; th = h + pad * 2; tr = Math.min(rad, Math.min(tw, th) / 2);
-      tx = cx + (mx - cx) * .10; ty = cy + (my - cy) * .14;             /* leans toward the pointer */
-      ps = 520; pd = 34;
-      if (down) { tw *= .96; th *= .94; }
-    } else if (mode === 'beam') { tw = 3; th = 24; tr = 1.5; ps = 2400; pd = 98; }
-    o = spring(S.vx, S.x, tx, ps, pd, dt); S.x = o[0]; S.vx = o[1];
-    o = spring(S.vy, S.y, ty, ps, pd, dt); S.y = o[0]; S.vy = o[1];
-    o = spring(S.vw, S.w, tw, 460, 27, dt); S.w = o[0]; S.vw = o[1];
-    o = spring(S.vh, S.h, th, 460, 27, dt); S.h = o[0]; S.vh = o[1];
-    o = spring(S.vr, S.r, tr, 460, 30, dt); S.r = o[0]; S.vr = o[1];
-    var sp = Math.hypot(S.vx, S.vy), stt = mode === 'dot' ? Math.min(sp / 2600, .42) : 0, ang = Math.atan2(S.vy, S.vx) * 180 / Math.PI;
-    b.style.width = S.w.toFixed(2) + 'px'; b.style.height = S.h.toFixed(2) + 'px'; b.style.borderRadius = Math.max(0, S.r).toFixed(2) + 'px';
-    b.style.transform = 'translate3d(' + (S.x - S.w / 2).toFixed(2) + 'px,' + (S.y - S.h / 2).toFixed(2) + 'px,0)'
-      + (stt > .01 ? ' rotate(' + ang.toFixed(1) + 'deg) scale(' + (1 + stt).toFixed(3) + ',' + (1 - stt * .55).toFixed(3) + ') rotate(' + (-ang).toFixed(1) + 'deg)' : '');
-    var rest = Math.abs(S.x - tx) + Math.abs(S.y - ty) + Math.abs(S.w - tw) + Math.abs(S.h - th) + Math.abs(S.r - tr) < .3 && sp + Math.abs(S.vw) + Math.abs(S.vh) < 2;
-    raf = rest ? 0 : requestAnimationFrame(step);
-  }
-  var o;
-  function hide() { shown = false; b.classList.remove('show'); }
-  d.addEventListener('pointermove', function (e) {
-    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-    mx = e.clientX; my = e.clientY;
-    if (!shown) { shown = true; if (S.x < 0) { S.x = mx; S.y = my; } b.classList.add('show'); }
-    setTarget(pick(e.target)); kick();
-  }, { passive: true });
-  d.addEventListener('pointerdown', function () { down = true; kick(); }, { passive: true });
-  d.addEventListener('pointerup', function () { down = false; kick(); }, { passive: true });
-  d.addEventListener('mouseout', function (e) { if (!e.relatedTarget || e.relatedTarget.tagName === 'IFRAME') hide(); }, { passive: true });
-  window.addEventListener('blur', hide);
-  window.addEventListener('scroll', function () { if (shown) { scrolled = true; kick(); } }, { passive: true });
 })();
