@@ -49,9 +49,9 @@ El portfolio está dividido narrativamente para presentar rápidamente mi inform
 2.  **Sobre Mí y Estadísticas**: Un breve resumen de mi vocación técnica junto a un contador numérico dinámico de estadísticas clave.
 3.  **Habilidades Técnicas (*Skills*)**: Clasificación visual en tarjetas de Sistemas Operativos, Redes, Programación y Ciberseguridad/Virtualización.
 4.  **Experiencia Profesional**: Las 11 áreas de trabajo en Markha (Sueca), contadas paso a paso con una ventana macOS que acompaña el scroll.
-5.  **Educación**: Titulaciones en curso y finalizadas en tarjetas.
+5.  **Formación**: Titulaciones en curso y finalizadas en tarjetas.
 6.  **Proyectos**: **BC OS** (mi sistema operativo Linux para ARM64 y x86_64, con un portátil que va mostrando capturas reales según haces scroll) y **Dotfiles 2026** (mi entorno bspwm + Polybar + Rosé Pine para Arch Linux, con una Terminal que ejecuta el autotest del instalador).
-7.  **Más Allá del Código (Intereses)**: Muestra mi perfil polivalente a través de la pasión por el ciclismo y la producción musical.
+7.  **Intereses**: Muestra mi perfil polivalente a través de la pasión por el ciclismo y la producción musical.
 8.  **Contacto**: Accesos directos para copiar el email, enviarlo o llamarme.
 
 ---

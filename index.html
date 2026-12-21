@@ -153,6 +153,7 @@ img{display:block;max-width:100%;height:auto}
 /* experience */
 .job{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:28px}
 .job h3{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.job-sub{flex-basis:100%;margin:-4px 0 0;font-size:1.0625rem;color:var(--label-2)}
 .badge{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 14px;border-radius:980px;background:var(--fill);font-size:0.875rem;font-weight:600;color:var(--label);letter-spacing:0}
 .note{display:flex;gap:12px;align-items:flex-start;margin-top:24px;font-size:0.9375rem;line-height:1.45;color:var(--label-2);max-width:70ch}
 .note svg{flex:none;margin-top:1px}
@@ -819,7 +820,7 @@ html{scroll-behavior:auto}
       <a href="#about" data-link>Sobre mí</a>
       <a href="#skills" data-link data-menu="skills" aria-haspopup="true" aria-expanded="false">Habilidades</a>
       <a href="#experience" data-link data-menu="experience" aria-haspopup="true" aria-expanded="false">Experiencia</a>
-      <a href="#education" data-link>Educación</a>
+      <a href="#education" data-link>Formación</a>
       <a href="#projects" data-link data-menu="projects" aria-haspopup="true" aria-expanded="false">Proyectos</a>
       <a href="#hobbies" data-link>Intereses</a>
       <a href="#contact" data-link data-menu="contact" aria-haspopup="true" aria-expanded="false">Contacto</a>
@@ -838,7 +839,7 @@ html{scroll-behavior:auto}
     </div>
     <div class="fly-panel" data-panel="experience">
       <div class="fly-col"><p class="fly-label">Experiencia</p><ul class="fly-big"><li><a href="#experience" style="--i:0">Markha · Sueca</a></li></ul><p class="fly-note" style="--i:1">2025 · 8 meses. 11 áreas de trabajo en sistemas, redes, servidores y seguridad.</p></div>
-      <div class="fly-col fly-wide"><p class="fly-label">Qué hice allí</p><ul class="fly-small two"><li><a href="#exp-1" style="--i:2">Planificación de redes informáticas para oficinas y empresas</a></li><li><a href="#exp-2" style="--i:3">Montaje e instalación de servidores físicos y puesta en producción</a></li><li><a href="#exp-3" style="--i:4">Configuración avanzada de servidores, servicios y políticas de seguridad</a></li><li><a href="#exp-4" style="--i:5">Gestión y administración de sistemas de copias de seguridad</a></li><li><a href="#exp-5" style="--i:6">Instalación, integración y configuración de NAS y switches gestionables</a></li><li><a href="#exp-6" style="--i:7">Montaje profesional de racks con SAI</a></li><li><a href="#exp-7" style="--i:8">Diseño y despliegue de infraestructura de red corporativa</a></li><li><a href="#exp-8" style="--i:9">Soluciones de almacenamiento, virtualización y servicios internos</a></li><li><a href="#exp-9" style="--i:10">Cableado estructurado y optimización del hardware de comunicaciones</a></li><li><a href="#exp-10" style="--i:11">Automatización de tareas y monitorización de infraestructura</a></li><li><a href="#exp-11" style="--i:12">Auditorías de seguridad autorizadas sobre sitios en producción</a></li></ul></div>
+      <div class="fly-col fly-wide"><p class="fly-label">Funciones</p><ul class="fly-small two"><li><a href="#exp-1" style="--i:2">Planificación de redes informáticas para oficinas y empresas</a></li><li><a href="#exp-2" style="--i:3">Montaje e instalación de servidores físicos y puesta en producción</a></li><li><a href="#exp-3" style="--i:4">Configuración avanzada de servidores, servicios y políticas de seguridad</a></li><li><a href="#exp-4" style="--i:5">Gestión y administración de sistemas de copias de seguridad</a></li><li><a href="#exp-5" style="--i:6">Instalación, integración y configuración de NAS y switches gestionables</a></li><li><a href="#exp-6" style="--i:7">Montaje profesional de racks con SAI</a></li><li><a href="#exp-7" style="--i:8">Diseño y despliegue de infraestructura de red corporativa</a></li><li><a href="#exp-8" style="--i:9">Soluciones de almacenamiento, virtualización y servicios internos</a></li><li><a href="#exp-9" style="--i:10">Cableado estructurado y optimización del hardware de comunicaciones</a></li><li><a href="#exp-10" style="--i:11">Automatización de tareas y monitorización de infraestructura</a></li><li><a href="#exp-11" style="--i:12">Auditorías de seguridad autorizadas sobre sitios en producción</a></li></ul></div>
     </div>
     <div class="fly-panel" data-panel="projects">
       <div class="fly-col"><p class="fly-label">Explorar proyectos</p><ul class="fly-big"><li><a href="#proj-1" style="--i:0">BC OS</a></li><li><a href="#proj-2" style="--i:1">Dotfiles 2026</a></li></ul></div>
@@ -846,12 +847,12 @@ html{scroll-behavior:auto}
     </div>
     <div class="fly-panel" data-panel="contact">
       <div class="fly-col"><p class="fly-label">Contacto</p><ul class="fly-big"><li><a href="mailto:contacto@borjacandel.es" style="--i:0">Enviar email</a></li><li><a href="tel:+34611100616" style="--i:1">Llamar · 611 100 616</a></li></ul></div>
-      <div class="fly-col"><p class="fly-label">También en</p><ul class="fly-small"><li><a href="https://www.strava.com/athletes/122586797" style="--i:3" target="_blank" rel="noopener">Strava ↗</a></li><li><a href="https://soundcloud.com/borjacandel" style="--i:4" target="_blank" rel="noopener">SoundCloud ↗</a></li><li><a href="https://payhip.com/djborjacandel" style="--i:5" target="_blank" rel="noopener">Payhip ↗</a></li><li><a href="https://github.com/borjacandeel" style="--i:6" target="_blank" rel="noopener">GitHub ↗</a></li></ul></div>
+      <div class="fly-col"><p class="fly-label">Perfiles</p><ul class="fly-small"><li><a href="https://github.com/borjacandeel" style="--i:3" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://www.strava.com/athletes/122586797" style="--i:4" target="_blank" rel="noopener">Strava ↗</a></li><li><a href="https://soundcloud.com/borjacandel" style="--i:5" target="_blank" rel="noopener">SoundCloud ↗</a></li></ul></div>
     </div>
   </div>
   <div class="m-menu" id="m-menu" data-mmenu>
     <ul class="m-list">
-      <li><a href="#about" style="--i:0">Sobre mí</a></li><li><a href="#skills" style="--i:1">Habilidades</a></li><li><a href="#experience" style="--i:2">Experiencia</a></li><li><a href="#education" style="--i:3">Educación</a></li><li><a href="#projects" style="--i:4">Proyectos</a></li><li><a href="#hobbies" style="--i:5">Intereses</a></li><li><a href="#contact" style="--i:6">Contacto</a></li>
+      <li><a href="#about" style="--i:0">Sobre mí</a></li><li><a href="#skills" style="--i:1">Habilidades</a></li><li><a href="#experience" style="--i:2">Experiencia</a></li><li><a href="#education" style="--i:3">Formación</a></li><li><a href="#projects" style="--i:4">Proyectos</a></li><li><a href="#hobbies" style="--i:5">Intereses</a></li><li><a href="#contact" style="--i:6">Contacto</a></li>
     </ul>
     <div class="m-foot" style="--i:7">
       <a class="btn btn-primary btn-sm" href="mailto:contacto@borjacandel.es">Enviar email</a>
@@ -867,10 +868,10 @@ html{scroll-behavior:auto}
   <div class="hero-sticky">
     <div class="hero-logo" data-hero-logo aria-hidden="true"><svg viewBox="0 0 2103.1 855.6"><use href="#bc-logo"></use></svg></div>
     <div class="wrap hero-copy" data-hero-copy>
-    <p class="eyebrow in">Bienvenido a mi portfolio</p>
+    <p class="eyebrow in">Sistemas · Redes · Seguridad</p>
     <h1 class="in">Borja Candel</h1>
     <p class="role in">Técnico de Sistemas y Redes · Estudiante de ASIR</p>
-    <p class="lede in">Sistemas, redes y ciberseguridad — con automatización e IA como herramienta de trabajo.</p>
+    <p class="lede in">Despliego y mantengo infraestructura IT para empresas: redes, servidores, copias de seguridad y seguridad, con automatización para que todo funcione.</p>
     <div class="cta in">
       <a href="#contact" class="btn btn-primary">Contactar</a>
       <a href="#experience" class="btn btn-gray">Ver experiencia</a>
@@ -926,9 +927,9 @@ sistemas  redes  ciberseguridad  automatización  ia
       </div>
     </div>
     <div class="stats">
-      <div class="card stat" data-reveal><div class="num"><span data-count="25">0</span>+</div><div class="cap">Tecnologías dominadas</div></div>
+      <div class="card stat" data-reveal><div class="num"><span data-count="25">0</span>+</div><div class="cap">Tecnologías en uso</div></div>
       <div class="card stat" data-reveal><div class="num"><span data-count="8">0</span>+</div><div class="cap">Meses de experiencia en Markha</div></div>
-      <div class="card stat" data-reveal><div class="num"><span data-count="2">0</span></div><div class="cap">Proyectos de código abierto</div></div>
+      <div class="card stat" data-reveal><div class="num"><span data-count="11">0</span></div><div class="cap">Áreas de trabajo en entornos reales</div></div>
     </div>
   </div>
 </section>
@@ -1016,10 +1017,11 @@ sistemas  redes  ciberseguridad  automatización  ia
     <h2 class="sec-title" data-reveal>Experiencia</h2>
     <div class="job" data-reveal>
       <span class="mk-badge" aria-hidden="true"><svg viewBox="0 0 831 606"><use href="#mk-m"></use></svg></span>
-      <h3>Markha · Sueca (Valencia)</h3>
+      <h3>Técnico de Sistemas y Redes · Markha</h3>
       <span class="badge">2025 · 8 meses</span>
+      <p class="job-sub">Sueca (Valencia) · Servicios IT, pentesting autorizado y auditorías de seguridad</p>
     </div>
-    <p class="xp-intro" data-reveal>Once áreas de trabajo en entornos profesionales reales: de diseñar la red de una oficina a dejar el rack documentado, los servidores en producción y la monitorización automatizada.</p>
+    <p class="xp-intro" data-reveal>Once áreas de trabajo en entornos profesionales reales, para empresas: de diseñar la red de una oficina a dejar el rack documentado, los servidores en producción, las copias verificadas y la monitorización automatizada.</p>
 
     <div class="xp" data-xpstory>
       <ol class="xp-steps">
@@ -1170,7 +1172,7 @@ sistemas  redes  ciberseguridad  automatización  ia
 
 <section id="education" class="sec" data-section data-snap>
   <div class="wrap">
-    <h2 class="sec-title" data-reveal>Educación</h2>
+    <h2 class="sec-title" data-reveal>Formación</h2>
     <div class="grid-edu">
       <article class="card edu lift" data-reveal>
         <span class="badge live">Cursando 2.º</span>
@@ -1199,7 +1201,7 @@ sistemas  redes  ciberseguridad  automatización  ia
     <h2 class="sec-title" data-reveal>Proyectos</h2>
 
     
-    <p class="pj-intro" data-reveal>Los dos proyectos en los que más horas pongo: un sistema operativo completo y el entorno con el que trabajo cada día en Arch Linux.</p>
+    <p class="pj-intro" data-reveal>Proyectos personales con los que sigo aprendiendo fuera del trabajo: un sistema operativo Linux propio y el entorno automatizado con el que trabajo cada día en Arch Linux.</p>
 
     <article class="pj pj-bcos" id="proj-1">
       <header class="pj-head" data-reveal>
@@ -1299,7 +1301,7 @@ sistemas  redes  ciberseguridad  automatización  ia
 
 <section id="hobbies" class="sec" data-section data-snap>
   <div class="wrap">
-    <h2 class="sec-title" data-reveal>Más allá del código</h2>
+    <h2 class="sec-title" data-reveal>Intereses</h2>
 
     <div class="grid-hob">
       <article class="mac hob-win strava-win" data-reveal style="--tc:#FC4C02">
@@ -1309,7 +1311,7 @@ sistemas  redes  ciberseguridad  automatización  ia
             <span class="hob-avatar"><img src="https://dgalywyr863hv.cloudfront.net/pictures/athletes/122586797/29335150/11/medium.jpg" alt="" width="62" height="62" loading="lazy" referrerpolicy="no-referrer"></span>
             <div><h3>Ciclismo de carretera</h3><p class="hob-sub"><svg class="lg sub-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-strava"></use></svg>Strava · Borja Candel</p></div>
           </div>
-          <p>La disciplina, el esfuerzo y la constancia que exige el ciclismo de carretera se reflejan directamente en mi forma de trabajar. Cada salida es un ejercicio de superación personal, resistencia y mentalidad.</p>
+          <p>La constancia y la disciplina del ciclismo de carretera son las mismas que llevo al trabajo: planificar, medir el progreso y no dejar las cosas a medias.</p>
           <div class="route-wrap" data-route><svg class="route" viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FC4C02" stop-opacity=".35"/><stop offset="1" stop-color="#FC4C02" stop-opacity="0"/></linearGradient></defs><path class="route-fill" d="M0 130 C40 128 60 110 90 112 S140 70 175 76 S215 120 250 104 S300 36 340 42 S395 96 430 88 S480 22 520 30 S575 70 600 66 V160 H0Z" fill="url(#rg)"/><path class="route-line" pathLength="1" d="M0 130 C40 128 60 110 90 112 S140 70 175 76 S215 120 250 104 S300 36 340 42 S395 96 430 88 S480 22 520 30 S575 70 600 66" fill="none" stroke="#FC4C02" stroke-width="3" stroke-linecap="round"/><circle class="route-dot" r="7" fill="#FC4C02"/></svg></div>
           
           <div class="links"><a class="btn btn-brand btn-sm" style="--b:#FC4C02" href="https://www.strava.com/athletes/122586797" target="_blank" rel="noopener"><svg class="lg btn-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-strava"></use></svg>Seguir en Strava ↗</a></div>
@@ -1322,7 +1324,7 @@ sistemas  redes  ciberseguridad  automatización  ia
             <span class="hob-avatar sc-avatar"><img src="https://i1.sndcdn.com/avatars-bjSzQCYz0HPSsdlP-ySSrWA-t500x500.jpg" alt="" width="62" height="62" loading="lazy"></span>
             <div><h3>Producción Musical / DJ</h3><p class="hob-sub"><svg class="lg sub-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-soundcloud"></use></svg>SoundCloud · Borja Candel</p></div>
           </div>
-          <p>La producción musical alimenta mi creatividad y pasión por la tecnología desde otra perspectiva. Crear sets y producir música electrónica me aporta energía, identidad artística y una visión creativa que complementa mi perfil técnico.</p>
+          <p>Produzco música electrónica y pincho como DJ. Me aporta creatividad y otra forma de trabajar con la tecnología, que complementa mi perfil técnico.</p>
           <div class="sc-player"><iframe data-sc-frame title="SoundCloud de Borja Candel" loading="lazy" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Fusers%2F1356214704&amp;color=%23ff5500&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe></div>
           <div class="links">
             <a class="btn btn-brand btn-sm" style="--b:#FF5500" href="https://soundcloud.com/borjacandel" target="_blank" rel="noopener"><svg class="lg btn-lg" viewBox="0 0 24 24" aria-hidden="true"><use href="#lg-soundcloud"></use></svg>SoundCloud ↗</a>
@@ -1337,7 +1339,7 @@ sistemas  redes  ciberseguridad  automatización  ia
 <section id="contact" class="sec alt contact" data-section data-snap>
   <div class="wrap">
     <h2 class="sec-title" data-reveal>Contacto</h2>
-    <p class="lead" data-reveal>¿Tienes un proyecto, una oferta o simplemente quieres conectar? Estaré encantado de hablar contigo.</p>
+    <p class="lead" data-reveal>¿Buscas un técnico de sistemas y redes para tu equipo o para un proyecto? Escríbeme y hablamos.</p>
     <div class="mail" data-reveal>
       <a href="mailto:contacto@borjacandel.es">contacto@borjacandel.es</a>
       <button type="button" class="btn btn-gray btn-sm" data-copy>Copiar</button>
