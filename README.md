@@ -52,7 +52,7 @@ El portfolio está dividido narrativamente para presentar rápidamente mi inform
 5.  **Formación**: Titulaciones en curso y finalizadas en tarjetas.
 6.  **Proyectos**: **BC OS** (mi sistema operativo Linux para ARM64 y x86_64, con un portátil que va mostrando capturas reales según haces scroll) y **Dotfiles 2026** (mi entorno bspwm + Polybar + Rosé Pine para Arch Linux, con una Terminal que ejecuta el autotest del instalador).
 7.  **Intereses**: Muestra mi perfil polivalente a través de la pasión por el ciclismo y la producción musical.
-8.  **Contacto**: Accesos directos para copiar el email, enviarlo o llamarme.
+8.  **Contacto**: Accesos directos para copiar el email, enviarlo, llamarme o descargar el CV.
 
 ---
 
