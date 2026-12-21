@@ -57,4 +57,4 @@ El portfolio está dividido narrativamente para presentar rápidamente mi inform
 ---
 
 Desarrollado con dedicación por **Borja Candel**.
-[Conecta conmigo vía Email](mailto:contacto@borjacandel.es)
+[Email](mailto:contacto@borjacandel.es) · [LinkedIn](https://www.linkedin.com/in/borja-candel-2588b1202/) · [Web](https://borjacandel.es)
