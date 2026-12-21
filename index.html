@@ -1757,9 +1757,7 @@ sistemas  redes  ciberseguridad  automatización  ia
       outro.style.setProperty('--oc', ((1 - p) * 100).toFixed(2) + '%');
     };
 
-    /* ---------- snapping: a small nudge carries you to the next part ----------
-       desktop: after the wheel settles, via Lenis. touch: after the finger lifts and momentum stops,
-       with our own eased scroll that any new touch cancels at once. */
+    /* ---------- eased scrolling for menu links and presentation mode ---------- */
     let snapping = false, restY = scrollY, snapT = 0, touching = false, snapRaf = 0, presenting = false;
     const snapPts = () => q('[data-snap]').filter(el => el.getClientRects().length).map(el => {
       const r = el.getBoundingClientRect(), top = r.top + scrollY;
@@ -1778,36 +1776,7 @@ sistemas  redes  ciberseguridad  automatización  ia
       };
       snapRaf = requestAnimationFrame(step);
     };
-    const snapNow = () => {
-      if (snapping || touching || presenting) return;
-      if (lenis && Math.abs(lenis.velocity) > 0.6) { snapT = setTimeout(snapNow, 70); return; }
-      const vh = window.innerHeight;
-      const y = scrollY, dir = Math.sign(y - restY), pts = snapPts();
-      if (!dir) return;
-      let prev = null, next = null;
-      pts.forEach(p => { if (p <= y + 2) prev = p; else if (next === null) next = p; });
-      let target = null;
-      const short = prev !== null && next !== null && next - prev <= vh * 1.45;
-      if (short) target = dir < 0 ? prev : next;                       /* short stretch: follow the nudge */
-      else if (dir > 0 && next !== null && next - y < vh * 0.25) target = next;   /* long reading: only near the edge */
-      else if (dir < 0 && prev !== null && y - prev < vh * 0.25) target = prev;
-      if (target === null || Math.abs(target - y) < 3) { restY = y; return; }
-      if (lenis) {
-        snapping = true;
-        lenis.scrollTo(target, { duration: 0.95, easing: (t) => 1 - Math.pow(1 - t, 4), onComplete: () => { snapping = false; restY = scrollY; } });
-        setTimeout(() => { snapping = false; }, 1300);
-      } else glide(target);
-    };
-    if (!reduce && fine) {
-      on(window, 'wheel', () => { if (snapping) return; clearTimeout(snapT); snapT = setTimeout(snapNow, 160); }, { passive: true });
-    }
-    if (!reduce && !fine) {
-      on(window, 'touchstart', () => { touching = true; clearTimeout(snapT); if (snapping) { stopSnap(); restY = scrollY; } }, { passive: true });
-      const lift = () => { touching = false; clearTimeout(snapT); snapT = setTimeout(snapNow, 180); };
-      on(window, 'touchend', lift, { passive: true });
-      on(window, 'touchcancel', lift, { passive: true });
-      on(window, 'scroll', () => { if (touching || snapping) return; clearTimeout(snapT); snapT = setTimeout(snapNow, 140); }, { passive: true });
-    }
+    /* free scroll: no auto-alignment, the reader stops wherever they like */
     this._cleanup.push(() => { clearTimeout(snapT); stopSnap(); });
 
 

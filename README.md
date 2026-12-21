@@ -17,7 +17,6 @@ El proyecto ha sido desarrollado utilizando un stack tecnológico limpio y sin d
 
 *   🌓 **Modo claro / oscuro**: sigue la apariencia del sistema y tiene un botón para cambiarlo (se recuerda en `localStorage`), con transición circular.
 *   🎞️ **Scroll cinematográfico**: desplazamiento suave (Lenis, incluido en `assets/vendor`), inicio fijado en pantalla donde el texto se desvanece, el logo BC crece y aparece la Terminal, y frases gigantes que entran y salen con zoom.
-*   🧲 **Scroll con ajuste**: un pequeño giro de rueda lleva al siguiente apartado o fotograma (en ordenador con Lenis; en móvil con `scroll-snap` nativo), sin bloquear la lectura de las secciones largas.
 *   ✨ **Más animación**: títulos que suben palabra a palabra, ventanas que se inclinan al entrar, banda de logos que acelera con el scroll, luz que sigue al ratón en las ventanas y logo final que se rellena al llegar al pie.
 *   🔍 **Refracción real**: en Chrome y Edge el cristal de la barra y los botones flotantes dobla lo que hay detrás (filtro SVG de desplazamiento); en el resto de navegadores usa el cristal desenfocado.
 *   🪄 **Transiciones**: imágenes que se abren desde una ventana redondeada, ventanas que se inclinan hacia el ratón con reflejo, botones magnéticos y un destello de luz que recorre los títulos.
