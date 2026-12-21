@@ -33,6 +33,7 @@
     + '.lg-refract .bubble{backdrop-filter:url(#lg-circle) blur(1px) saturate(190%) brightness(1.1)}'
     + '.lg-refract .bubble.morph{backdrop-filter:url(#lg-pill) saturate(170%) brightness(1.06)}'
     + '.lg-refract .bubble.beam{backdrop-filter:none}'
+    + '.lg-refract .bubble.morph.flat,.bubble.morph.flat{-webkit-backdrop-filter:saturate(160%) brightness(1.08);backdrop-filter:saturate(160%) brightness(1.08)}.bubble.morph.flat::after{opacity:0}'
     /* dark: a clear ring of light instead of a grey marble */
     + ':root[data-theme="dark"] .bubble{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(1px) saturate(200%) brightness(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 4px 7px rgba(255,255,255,.28),inset 0 -3px 6px rgba(255,255,255,.12),0 0 14px rgba(255,255,255,.10),0 3px 10px rgba(0,0,0,.4)}'
     + ':root[data-theme="dark"] .bubble.morph{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 8px 16px rgba(255,255,255,.12),0 6px 22px rgba(0,0,0,.4)}'
@@ -96,6 +97,7 @@
     target = el; mode = kind;
     if (kind === 'morph') { clipEl = clipper(el); var v = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0; rad = v ? v + 4 : 12; }
     b.classList.toggle('morph', kind === 'morph'); b.classList.toggle('beam', kind === 'beam');
+    b.classList.toggle('flat', kind === 'morph' && !!clipEl);         /* inside a glass bar: highlight only, no lens */
   }
   function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
   function spring(v, x, to, k, c, dt) { v += (-k * (x - to) - c * v) * dt; return [x + v * dt, v]; }
