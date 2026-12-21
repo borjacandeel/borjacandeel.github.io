@@ -1,5 +1,7 @@
 # Borja Candel — Portfolio Web Profesional
 
+🌐 **Web:** [borjacandel.es](https://borjacandel.es) · BC OS en [borjacandel.es/bcos](https://borjacandel.es/bcos/)
+
 Bienvenido al repositorio de mi portfolio web personal. Este proyecto ha sido diseñado desde cero para reflejar mi perfil técnico como Administrador de Sistemas y Redes (ASIR/SMR), con una estética inspirada en las Human Interface Guidelines de Apple (tipografía de sistema, grandes titulares, tarjetas redondeadas y un único menú de cristal flotante) y un rendimiento técnico impecable.
 
 ## 🚀 Tecnologías
@@ -37,7 +39,7 @@ El proyecto ha sido desarrollado utilizando un stack tecnológico limpio y sin d
 
 ## 💻 Web de BC OS (`/bcos/`)
 
-Página propia del proyecto BC OS en [borjacandeel.github.io/bcos](https://borjacandeel.github.io/bcos/), con el mismo diseño: portada con portátil que se abre, frases que entran con zoom, recorrido por el escritorio Golden Gate, funciones, apps, fondos, Hyprland frente a sway, arquitectura, atajos, versiones y cómo descargarlo.
+Página propia del proyecto BC OS en [borjacandel.es/bcos](https://borjacandel.es/bcos/), con el mismo diseño: portada con portátil que se abre, frases que entran con zoom, recorrido por el escritorio Golden Gate, funciones, apps, fondos, Hyprland frente a sway, arquitectura, atajos, versiones y cómo descargarlo.
 
 ## 🗂 Estructura de Secciones
 
@@ -55,4 +57,4 @@ El portfolio está dividido narrativamente para presentar rápidamente mi inform
 ---
 
 Desarrollado con dedicación por **Borja Candel**.
-[Conecta conmigo vía Email](mailto:borjacs07@gmail.com)
+[Conecta conmigo vía Email](mailto:contacto@borjacandel.es)
