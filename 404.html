@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Página no encontrada — Borja Candel</title>
 <meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="5;url=/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <script>(function(){try{var t=localStorage.getItem('bc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -26,7 +27,11 @@ a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;bord
 a.btn:active{transform:scale(.96)}
 .pri{background:var(--accent);color:#fff}.pri:hover{filter:brightness(1.08)}
 .sec{background:rgba(120,120,128,.16);color:var(--label)}.sec:hover{background:rgba(120,120,128,.24)}
-@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.cd{font-size:15px}.cd b{color:var(--label);font-variant-numeric:tabular-nums}
+.bar{height:4px;margin:14px auto 0;max-width:220px;border-radius:4px;background:rgba(120,120,128,.18);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:go 5s linear forwards}
+@keyframes go{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.card,.bar i{animation:none}}
 </style>
 </head>
 <body>
@@ -35,11 +40,14 @@ a.btn:active{transform:scale(.96)}
   <h1>404</h1>
   <h2>Esta página no existe</h2>
   <p>Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+  <p class="cd">Te llevamos al inicio en <b id="n">5</b> s…</p>
+  <div class="bar"><i></i></div>
   <div class="row">
     <a class="btn pri" href="/">Ir al inicio</a>
     <a class="btn sec" href="/bcos/">BC OS</a>
     <a class="btn sec" href="mailto:contacto@borjacandel.es">Contacto</a>
   </div>
 </main>
+<script>(function(){var n=5,el=document.getElementById("n");var t=setInterval(function(){n--;if(el)el.textContent=Math.max(n,0);if(n<=0){clearInterval(t);location.replace("/");}},1000);})();</script>
 </body>
 </html>
