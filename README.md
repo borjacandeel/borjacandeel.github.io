@@ -1,6 +1,6 @@
 # Borja Candel — Portfolio Web Profesional
 
-🌐 **Web:** [borjacandel.es](https://borjacandel.es) · BC OS en [borjacandel.es/bcos](https://borjacandel.es/bcos/)
+🌐 **Web:** [borjacandel.es](https://borjacandel.es) · [BC OS](https://borjacandel.es/bcos/) · [Dotfiles 2026](https://borjacandel.es/dotfiles/)
 
 Bienvenido al repositorio de mi portfolio web personal. Este proyecto ha sido diseñado desde cero para reflejar mi perfil técnico como Administrador de Sistemas y Redes (ASIR/SMR), con una estética inspirada en las Human Interface Guidelines de Apple (tipografía de sistema, grandes titulares, tarjetas redondeadas y un único menú de cristal flotante) y un rendimiento técnico impecable.
 
@@ -11,7 +11,7 @@ El proyecto ha sido desarrollado utilizando un stack tecnológico limpio y sin d
 - **HTML5 Semántico**: Estructura limpia y accesible.
 - **CSS3 Vanilla**: Diseño estilo Apple (SF Pro / Inter como alternativa), colores del sistema, Liquid Glass solo en la barra de navegación, Variables CSS, Grid/Flexbox y animaciones discretas.
 - **JavaScript Vanilla (ES6+)**: Lógica liviana para revelado al hacer scroll, contadores, acordeones, visor de capturas y copia de email.
-- **Cero frameworks**: HTML estático sin React, Vue ni Tailwind; solo Lenis (incluido en `assets/vendor`). Las fuentes cargan sin bloquear y los efectos solo se calculan cuando su apartado está cerca de la pantalla.
+- **Cero frameworks**: HTML estático sin React, Vue ni Tailwind; solo Lenis (incluido en `assets/vendor`). La fuente Inter y los iconos se sirven desde la propia web, y los efectos solo se calculan cuando su apartado está cerca de la pantalla.
 
 ## ✨ Características Principales
 
@@ -21,7 +21,7 @@ El proyecto ha sido desarrollado utilizando un stack tecnológico limpio y sin d
 *   🔍 **Refracción real**: en Chrome y Edge el cristal de la barra y los botones flotantes dobla lo que hay detrás (filtro SVG de desplazamiento); en el resto de navegadores usa el cristal desenfocado.
 *   🪄 **Transiciones**: imágenes que se abren desde una ventana redondeada, ventanas que se inclinan hacia el ratón con reflejo, botones magnéticos y un destello de luz que recorre los títulos.
 *   💧 **Liquid Glass**: la barra y el botón de subir tienen brillo especular y un borde de luz que se orienta hacia el ratón; los botones se deforman como gotas al pulsarlos.
-*   ▶️ **Modo presentación**: botón «Presentar» (inicio, barra y menú móvil) que pone la web en pantalla completa y la recorre sola, apartado a apartado, con barra de controles de cristal (pausa, anterior, siguiente, pantalla completa, salir). Botón de velocidad (1×, 1,5×, 2×, 5×). Atajos: Espacio, flechas, F, S, Inicio y Esc; si tocas la rueda o la pantalla, se pausa.
+*   ▶️ **Modo presentación**: botón «Presentar» (inicio, barra y menú móvil) que pone la web en pantalla completa y la recorre sola, deslizando de forma continua, con barra de controles de cristal (pausa, anterior, siguiente, pantalla completa, salir). Botón de velocidad (1×, 1,5×, 2×, 5×). Atajos: Espacio, flechas, F, S, Inicio y Esc; si tocas la rueda o la pantalla, se pausa.
 *   🔷 **Logos en SVG**: logo BC vectorizado (`assets/logo-bc.svg`, cambia a blanco o negro según el tema), favicon y la «m» de Markha redibujada en SVG (siempre azul).
 *   🚴🎧 **Strava y SoundCloud**: ventanas con avatar, ruta que se dibuja al hacer scroll y el reproductor oficial de SoundCloud, que anima la ventana mientras suena.
 *   💧 **Liquid Glass con moderación**: el material de cristal se usa solo en la capa funcional flotante (barra de navegación, botón de subir y avisos); el contenido va sobre superficies opacas. Respeta *Reducir transparencia*.
@@ -37,6 +37,10 @@ El proyecto ha sido desarrollado utilizando un stack tecnológico limpio y sin d
 ## 💻 Web de BC OS (`/bcos/`)
 
 Página propia del proyecto BC OS en [borjacandel.es/bcos](https://borjacandel.es/bcos/), con el mismo diseño: portada con portátil que se abre, frases que entran con zoom, recorrido por el escritorio Golden Gate, funciones, apps, fondos, Hyprland frente a sway, arquitectura, atajos, versiones y cómo descargarlo.
+
+## 🔎 Páginas y SEO
+
+Además de la portada, cada apartado tiene su propia página: [`/sobre-mi/`](https://borjacandel.es/sobre-mi/), [`/habilidades/`](https://borjacandel.es/habilidades/), [`/experiencia/`](https://borjacandel.es/experiencia/), [`/proyectos/`](https://borjacandel.es/proyectos/), [`/dotfiles/`](https://borjacandel.es/dotfiles/) y [`/contacto/`](https://borjacandel.es/contacto/). Comparten `assets/pages.css` y `assets/pages.js`, y tienen título, descripción, migas y datos estructurados propios. Al añadir una página hay que enlazarla en el pie y en `sitemap.xml`.
 
 ## 🗂 Estructura de Secciones
 

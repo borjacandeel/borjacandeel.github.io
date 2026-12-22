@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dotfiles 2026: bspwm, Polybar y Rosé Pine — Borja Candel</title>
+<meta name="description" content="Dotfiles 2026 de Borja Candel para Arch Linux: bspwm, Polybar, Rofi y Alacritty con el tema Rosé Pine. Capturas, instalación, opciones y atajos.">
+<meta name="author" content="Borja Candel">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://borjacandel.es/dotfiles/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Borja Candel">
+<meta property="og:url" content="https://borjacandel.es/dotfiles/">
+<meta property="og:title" content="Dotfiles 2026: bspwm, Polybar y Rosé Pine — Borja Candel">
+<meta property="og:description" content="Dotfiles 2026 de Borja Candel para Arch Linux: bspwm, Polybar, Rofi y Alacritty con el tema Rosé Pine. Capturas, instalación, opciones y atajos.">
+<meta property="og:image" content="https://borjacandel.es/assets/projects/dotfiles/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Escritorio bspwm con Polybar y el tema Rosé Pine">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://borjacandel.es/dotfiles/#page", "url": "https://borjacandel.es/dotfiles/", "name": "Dotfiles 2026: bspwm, Polybar y Rosé Pine — Borja Candel", "description": "Dotfiles 2026 de Borja Candel para Arch Linux: bspwm, Polybar, Rofi y Alacritty con el tema Rosé Pine. Capturas, instalación, opciones y atajos.", "inLanguage": "es", "dateModified": "2026-12-22", "isPartOf": {"@id": "https://borjacandel.es/#web"}, "about": {"@id": "https://borjacandel.es/#borja"}, "breadcrumb": {"@id": "https://borjacandel.es/dotfiles/#migas"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://borjacandel.es/assets/projects/dotfiles/og.jpg"}, "mainEntity": {"@type": "SoftwareSourceCode", "@id": "https://borjacandel.es/dotfiles/#codigo", "name": "Dotfiles 2026", "description": "Configuración de bspwm, Polybar y Rosé Pine para Arch Linux, con instalador en Bash.", "url": "https://borjacandel.es/dotfiles/", "codeRepository": "https://github.com/borjacandeel/dotfiles-2026", "programmingLanguage": "Bash", "runtimePlatform": "Arch Linux", "license": "https://opensource.org/licenses/MIT", "author": {"@id": "https://borjacandel.es/#borja"}, "image": "https://borjacandel.es/assets/projects/dotfiles/mosaico.webp"}}, {"@type": "BreadcrumbList", "@id": "https://borjacandel.es/dotfiles/#migas", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Borja Candel", "item": "https://borjacandel.es/"}, {"@type": "ListItem", "position": 2, "name": "Proyectos", "item": "https://borjacandel.es/proyectos/"}, {"@type": "ListItem", "position": 3, "name": "Dotfiles 2026", "item": "https://borjacandel.es/dotfiles/"}]}, {"@type": "Person", "@id": "https://borjacandel.es/#borja", "name": "Borja Candel", "url": "https://borjacandel.es/", "image": "https://borjacandel.es/assets/borja.jpg", "jobTitle": "Técnico de Sistemas y Redes", "sameAs": ["https://www.linkedin.com/in/borja-candel-2588b1202/", "https://github.com/borjacandeel"]}, {"@type": "WebSite", "@id": "https://borjacandel.es/#web", "url": "https://borjacandel.es/", "name": "Borja Candel", "inLanguage": "es"}]}</script>
+<script>(function(){try{var t=localStorage.getItem('bc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/pages.css">
+<script src="/assets/pages.js" defer></script>
+<script src="/assets/liquid.js" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a href="#main" class="skip">Saltar al contenido</a>
+<header class="nav">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Borja Candel</a>
+  <button type="button" class="theme" data-theme-toggle aria-label="Cambiar a modo oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 010 17z" fill="currentColor"/></svg></button>
+</header>
+<nav class="tabs" aria-label="Principal"><a href="/sobre-mi/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg>Sobre mí</a><a href="/habilidades/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>Habilidades</a><a href="/experiencia/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 011.5-1.5h3A1.5 1.5 0 0115 6v1.5M3.5 12.5h17"/></svg>Experiencia</a><a href="/proyectos/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2.2"/><path d="M8.5 20h7M12 16.5V20"/></svg>Proyectos</a><a href="/contacto/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7.5l8.2 6 8.2-6"/></svg>Contacto</a></nav>
+<main id="main">
+<div class="top"><div class="wrap">
+  <nav class="crumbs" aria-label="Ruta"><ol><li><a href="/">Borja Candel</a></li><li><a href="/proyectos/">Proyectos</a></li><li aria-current="page">Dotfiles 2026</li></ol></nav>
+  <h1>Dotfiles 2026</h1>
+  <p class="lead">Mi escritorio en Arch Linux, con bspwm, Polybar y el tema Rosé Pine. Se instala con un solo comando.</p>
+  <div class="row"><a class="btn pri" href="#instalacion">Instalar</a><a href="https://github.com/borjacandeel/dotfiles-2026" class="btn" target="_blank" rel="noopener">Código en GitHub</a></div>
+</div></div>
+<div class="wrap">
+<section class="lead-shot"><figure><div class="shot"><img src="/assets/projects/dotfiles/mosaico.webp" alt="Tres terminales en mosaico con bspwm: el árbol del repositorio, el archivo bspwmrc y la paleta Rosé Pine, con Polybar arriba" width="1440" height="900" fetchpriority="high" decoding="async"></div><figcaption>Tres terminales en mosaico, con la barra de Polybar arriba.</figcaption></figure></section>
+<section class="block">
+  <h2>Capturas</h2>
+  <div class="gallery">
+    <figure><div class="shot"><img src="/assets/projects/dotfiles/rofi.webp" alt="Lanzador Rofi abierto sobre las ventanas, con la lista de aplicaciones" width="1440" height="900" loading="lazy" decoding="async"></div><figcaption>El lanzador, con Super + D.</figcaption></figure>
+    <figure><div class="shot"><img src="/assets/projects/dotfiles/aviso.webp" alt="Notificación de dunst en la esquina superior derecha" width="1440" height="900" loading="lazy" decoding="async"></div><figcaption>Las notificaciones de dunst.</figcaption></figure>
+    <figure><div class="shot"><img src="/assets/projects/dotfiles/archivos.webp" alt="Gestor de archivos PCManFM con el tema Arc-Dark junto a una terminal" width="1440" height="900" loading="lazy" decoding="async"></div><figcaption>PCManFM con Arc-Dark y una terminal.</figcaption></figure>
+    <figure><div class="shot"><img src="/assets/projects/dotfiles/fondo.webp" alt="Escritorio vacío con el fondo degradado Rosé Pine y Polybar" width="1440" height="900" loading="lazy" decoding="async"></div><figcaption>El fondo Rosé Pine que genera el instalador.</figcaption></figure>
+  </div>
+  <p class="muted body gap">Capturas hechas ejecutando esta misma configuración en una pantalla virtual.</p>
+</section>
+<section class="block split" id="componentes">
+  <div class="side"><h2>Qué incluye</h2><p>Cada pieza tiene su propio archivo y todas comparten colores.</p></div>
+  <ul class="parts"><li><span>Gestor de ventanas</span><b>bspwm</b><p>10 escritorios, separación entre ventanas y foco que sigue al ratón</p></li><li><span>Atajos</span><b>sxhkd</b><p>Se recargan en caliente</p></li><li><span>Barra</span><b>Polybar</b><p>Escritorios, música, volumen, actualizaciones, reloj y menú de apagado</p></li><li><span>Terminal</span><b>Alacritty</b><p>Transparencia y fuente Nerd Font</p></li><li><span>Shell</span><b>fish y starship</b><p>Alias propios y un prompt rápido</p></li><li><span>Compositor</span><b>picom</b><p>Desenfoque, sombras y esquinas redondeadas</p></li><li><span>Lanzador</span><b>Rofi</b><p>Apps, comandos y ventanas</p></li><li><span>Notificaciones</span><b>dunst</b><p>Con iconos Papirus</p></li><li><span>Archivos</span><b>PCManFM</b><p>Con el tema Arc-Dark</p></li><li><span>Fondos</span><b>feh y un script propio</b><p>Cambian con un atajo</p></li></ul>
+</section>
+<section class="block" id="paleta">
+  <h2>La paleta</h2>
+  <ul class="palette"><li><i style="background:#191724"></i><b>Base</b><code>#191724</code><span>Fondos</span></li><li><i style="background:#26233A"></i><b>Surface</b><code>#26233A</code><span>Bordes</span></li><li><i style="background:#E0DEF4"></i><b>Text</b><code>#E0DEF4</code><span>Texto</span></li><li><i style="background:#EB6F92"></i><b>Love</b><code>#EB6F92</code><span>Acento principal</span></li><li><i style="background:#F6C177"></i><b>Gold</b><code>#F6C177</code><span>Acento</span></li><li><i style="background:#31748F"></i><b>Pine</b><code>#31748F</code><span>Acento</span></li><li><i style="background:#EBBCBA"></i><b>Rose</b><code>#EBBCBA</code><span>Acento</span></li><li><i style="background:#6E6A86"></i><b>Muted</b><code>#6E6A86</code><span>Texto secundario</span></li></ul>
+</section>
+<section class="block" id="instalacion">
+  <h2>Instalación</h2>
+  <p class="body">Hace falta Arch Linux o un derivado con pacman, git y permisos de sudo. No lo ejecutes con sudo: el instalador pide la contraseña cuando la necesita.</p>
+  <div class="code gap"><button type="button" class="btn" data-copy="git clone https://github.com/borjacandeel/dotfiles-2026.git ~/.dotfiles
+cd ~/.dotfiles
+chmod +x install.sh
+./install.sh">Copiar</button><pre><code>git clone https://github.com/borjacandeel/dotfiles-2026.git ~/.dotfiles
+cd ~/.dotfiles
+chmod +x install.sh
+./install.sh</code></pre></div>
+  <p class="body gap">Es idempotente: puedes ejecutarlo las veces que quieras. Lo que ya tengas en <code>~/.config</code> se guarda como respaldo antes de reemplazarse, y cada ejecución deja un registro en <code>~/.cache/dotfiles-2026</code>.</p>
+</section>
+<section class="block split">
+  <div class="side"><h2>Paso a paso</h2><p>Lo que hace el instalador, en orden.</p></div>
+  <ol class="steps"><li>Comprueba que es Arch, que hay sudo y que no se ejecuta como root</li><li>Actualiza el sistema</li><li>Instala solo los paquetes que existen en los repositorios</li><li>Pregunta qué display manager quieres: LightDM, SDDM, GDM o ninguno</li><li>Crea las carpetas y copia los fondos</li><li>Enlaza 12 carpetas a ~/.config y 3 archivos al directorio personal, con copia de respaldo</li><li>Comprueba la fuente CaskaydiaCove y la descarga si falta</li><li>Revisa el tema Arc-Dark, los iconos Papirus y el cursor</li><li>Cambia la shell por defecto a fish</li><li>Valida las configuraciones y ejecuta cada programa con ellas</li><li>Muestra el estado final, con los errores y avisos</li></ol>
+</section>
+<section class="block split" id="opciones">
+  <div class="side"><h2>Opciones</h2><p>Sin ninguna, hace la instalación completa.</p></div>
+  <dl class="opts"><div><dt>--check</dt><dd>Solo diagnóstico: no instala ni modifica nada</dd></div><div><dt>--no-update</dt><dd>No actualiza el sistema</dd></div><div><dt>--skip-packages</dt><dd>No instala paquetes, solo enlaza las configuraciones</dd></div><div><dt>--no-aur</dt><dd>No instala nada del AUR</dd></div><div><dt>--no-shell</dt><dd>No cambia la shell a fish</dd></div><div><dt>--no-dm</dt><dd>No configura display manager</dd></div><div><dt>--dm &lt;nombre&gt;</dt><dd>Fuerza uno: lightdm, sddm, gdm o none</dd></div><div><dt>--no-wallpaper</dt><dd>No genera un fondo por defecto</dd></div><div><dt>--log &lt;fichero&gt;</dt><dd>Guarda el registro donde le digas</dd></div></dl>
+</section>
+<section class="block split" id="atajos"><div class="side"><h2>Atajos</h2><p>Aplicaciones</p></div><dl class="keys"><div><dt>Super + Enter</dt><dd>Terminal</dd></div><div><dt>Super + D</dt><dd>Lanzador Rofi</dd></div><div><dt>Ctrl + Tab</dt><dd>Cambiar de ventana</dd></div><div><dt>Super + E</dt><dd>Gestor de archivos</dd></div><div><dt>Impr Pant</dt><dd>Captura de pantalla</dd></div><div><dt>Super + Shift + S</dt><dd>Captura de una zona</dd></div></dl></section><section class="block split"><div class="side"><h2>Ventanas</h2></div><dl class="keys"><div><dt>Super + W</dt><dd>Cerrar ventana</dd></div><div><dt>Super + 1–0</dt><dd>Ir al escritorio</dd></div><div><dt>Super + Shift + 1–0</dt><dd>Mover la ventana al escritorio</dd></div><div><dt>Super + H J K L</dt><dd>Enfocar ventana</dd></div><div><dt>Super + Shift + H J K L</dt><dd>Intercambiar ventana</dd></div><div><dt>Super + Alt + H J K L</dt><dd>Redimensionar</dd></div><div><dt>Super + M</dt><dd>Mosaico o monocle</dd></div><div><dt>Super + S</dt><dd>Ventana flotante</dd></div><div><dt>Super + F</dt><dd>Pantalla completa</dd></div><div><dt>Super + G</dt><dd>Cambiar por la más grande</dd></div></dl></section><section class="block split"><div class="side"><h2>Sistema</h2></div><dl class="keys"><div><dt>Super + N</dt><dd>Fondo siguiente</dd></div><div><dt>Super + Shift + N</dt><dd>Fondo anterior</dd></div><div><dt>Super + Alt + N</dt><dd>Fondo aleatorio</dd></div><div><dt>Super + Escape</dt><dd>Recargar los atajos</dd></div><div><dt>Super + Alt + R</dt><dd>Reiniciar bspwm</dd></div><div><dt>Super + Alt + Q</dt><dd>Cerrar sesión</dd></div></dl></section>
+<section class="block split" id="problemas">
+  <div class="side"><h2>Si algo falla</h2><p>Empieza por <code>./install.sh --check</code>, que no cambia nada.</p></div>
+  <div class="faq"><details><summary>La barra no aparece</summary><p>Lanza <code>~/.config/polybar/launch.sh</code> a mano y mira el error en <code>~/.cache/polybar-bar.log</code>. Si habla de un módulo <code>custom</code> desconocido, tu Polybar es anterior a la 3.5: actualízalo.</p></details><details><summary>Los iconos salen como cuadraditos</summary><p>Falta la fuente de símbolos. Instala <code>ttf-nerd-fonts-symbols</code> y <code>otf-font-awesome</code>, y ejecuta <code>fc-cache -f</code>.</p></details><details><summary>No hay login gráfico</summary><p>Ejecuta <code>./install.sh --dm lightdm</code> y activa el servicio con <code>sudo systemctl enable lightdm</code>. Sin display manager se entra por consola con <code>xinit ~/.xinitrc</code>.</p></details><details><summary>Quiero volver atrás</summary><p>Todo lo que ya tenías se guarda como <code>archivo.bak-FECHA</code> antes de reemplazarlo. Quita los enlaces de <code>~/.config</code> y restaura esos respaldos.</p></details></div>
+</section>
+<section class="block">
+  <h2>Licencia MIT</h2>
+  <p class="body">Úsalos, modifícalos y compártelos. El código y la documentación completa están en <a href="https://github.com/borjacandeel/dotfiles-2026" target="_blank" rel="noopener">GitHub</a>.</p>
+</section>
+<nav class="more" aria-labelledby="seguir"><h2 id="seguir">Sigue por aquí</h2><ul><li><a href="/bcos/"><b>BC OS</b><span>Mi sistema operativo Linux</span></a></li><li><a href="/proyectos/"><b>Proyectos</b><span>BC OS y Dotfiles 2026</span></a></li><li><a href="/habilidades/"><b>Habilidades</b><span>Tecnologías y dónde las he usado</span></a></li></ul></nav>
+</div>
+</main>
+<footer><div class="wrap">
+  <ul><li><a href="/">Inicio</a></li><li><a href="/sobre-mi/">Sobre mí</a></li><li><a href="/habilidades/">Habilidades</a></li><li><a href="/experiencia/">Experiencia</a></li><li><a href="/proyectos/">Proyectos</a></li><li><a href="/contacto/">Contacto</a></li><li><a href="/bcos/">BC OS</a></li><li><a href="/dotfiles/">Dotfiles 2026</a></li></ul>
+  <ul><li><a href="https://www.linkedin.com/in/borja-candel-2588b1202/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/borjacandeel" target="_blank" rel="noopener">GitHub</a></li><li><a href="mailto:contacto@borjacandel.es">contacto@borjacandel.es</a></li></ul>
+  <span>© 2026 Borja Candel. Todos los derechos reservados.</span>
+</div></footer>
+</body>
+</html>

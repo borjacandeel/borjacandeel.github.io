@@ -6,6 +6,7 @@
 <title>BC OS — Sistema operativo Linux de Borja Candel</title>
 <meta name="description" content="BC OS es un sistema operativo Linux para ARM64 y x86_64, en español, creado por Borja Candel sobre Arch Linux, con el escritorio Golden Gate inspirado en macOS. Descarga la beta y pruébalo en VirtualBox.">
 <meta name="author" content="Borja Candel">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://borjacandel.es/bcos/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
@@ -16,13 +17,12 @@
 <meta property="og:image" content="https://borjacandel.es/assets/projects/bcos/escritorio.webp">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://borjacandel.es/bcos/#app", "name": "BC OS", "alternateName": ["BCOS", "BC OS Golden Gate"], "description": "Sistema operativo Linux para ARM64 y x86_64, en español, con el escritorio Golden Gate.", "url": "https://borjacandel.es/bcos/", "image": "https://borjacandel.es/assets/projects/bcos/escritorio.webp", "screenshot": "https://borjacandel.es/assets/projects/bcos/escritorio.webp", "applicationCategory": "OperatingSystem", "operatingSystem": "Linux (ARM64, x86_64)", "softwareVersion": "0.9.3-beta", "inLanguage": "es", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/borjacandeel/BC-OS/releases", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "@id": "https://borjacandel.es/#borja", "name": "Borja Candel", "url": "https://borjacandel.es/"}, "sameAs": ["https://github.com/borjacandeel/BC-OS"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Borja Candel", "item": "https://borjacandel.es/"}, {"@type": "ListItem", "position": 2, "name": "BC OS", "item": "https://borjacandel.es/bcos/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://borjacandel.es/bcos/#app", "name": "BC OS", "alternateName": ["BCOS", "BC OS Golden Gate"], "description": "Sistema operativo Linux para ARM64 y x86_64, en español, con el escritorio Golden Gate.", "url": "https://borjacandel.es/bcos/", "image": "https://borjacandel.es/assets/projects/bcos/escritorio.webp", "screenshot": "https://borjacandel.es/assets/projects/bcos/escritorio.webp", "applicationCategory": "OperatingSystem", "operatingSystem": "Linux (ARM64, x86_64)", "softwareVersion": "0.9.28-beta", "inLanguage": "es", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/borjacandeel/BC-OS/releases", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "@id": "https://borjacandel.es/#borja", "name": "Borja Candel", "url": "https://borjacandel.es/"}, "sameAs": ["https://github.com/borjacandeel/BC-OS"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Borja Candel", "item": "https://borjacandel.es/"}, {"@type": "ListItem", "position": 2, "name": "BC OS", "item": "https://borjacandel.es/bcos/"}]}]}</script>
 <link rel="icon" href="../assets/projects/bcos/icono.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/projects/bcos/icono.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('bc-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/fonts/inter-latin.woff2) format("woff2")}
 :root{
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Helvetica Neue",system-ui,sans-serif;
 --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
@@ -320,7 +320,7 @@ footer a:hover{color:var(--label)}
 <a href="#main" class="skip">Saltar al contenido</a>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="BC OS, inicio"><img src="../assets/projects/bcos/icono.png" alt="" width="256" height="256"><span>BC OS</span></a>
+  <a class="brand" href="#top" aria-label="BC OS, inicio"><img src="../assets/projects/bcos/icono.webp" alt="" width="256" height="256"><span>BC OS</span></a>
   <nav class="links" aria-label="Secciones">
     <a href="#golden-gate">Golden Gate</a>
     <a href="#funciones">Funciones</a>
@@ -330,7 +330,7 @@ footer a:hover{color:var(--label)}
     <a href="#versiones">Versiones</a>
   </nav>
   <div class="nav-end">
-    <a class="icon-btn" href="../index.html#projects" aria-label="Volver al portfolio de Borja Candel" title="Portfolio"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <a class="icon-btn" href="/#projects" aria-label="Volver al portfolio de Borja Candel" title="Portfolio"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></a>
     <button class="icon-btn theme" type="button" data-theme-toggle aria-label="Cambiar tema"><svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5a8.5 8.5 0 1010.7 10.7z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></button>
     <a class="btn btn-pri btn-sm" href="#descargar" aria-label="Descargar BC OS"><svg viewBox="0 0 24 24"><path d="M12 3v11.2l-4.2-4.2-1.4 1.4L12 17l5.6-5.6-1.4-1.4-4.2 4.2V3zM4 19h16v2H4z"/></svg><span>Descargar</span></a>
   </div>
@@ -691,7 +691,7 @@ BC OS ya estaba al día: no hace falta reiniciar.
 <footer>
   <div class="wrap">
     <span><span class="mark" style="height:12px;vertical-align:-1px"></span>&nbsp; BC OS · © 2026 Borja Candel · GPL-3.0-or-later con marca y logos reservados</span>
-    <span><a href="../index.html">Portfolio de Borja Candel</a> · <a href="https://github.com/borjacandeel/BC-OS" target="_blank" rel="noopener">GitHub</a></span>
+    <span><a href="/">Borja Candel</a> · <a href="/proyectos/">Proyectos</a> · <a href="/dotfiles/">Dotfiles 2026</a> · <a href="/contacto/">Contacto</a> · <a href="https://github.com/borjacandeel/BC-OS" target="_blank" rel="noopener">GitHub</a></span>
   </div>
 </footer>
 
