@@ -6,17 +6,17 @@
 <title>BC OS — Sistema operativo Linux de Borja Candel</title>
 <meta name="description" content="BC OS es un sistema operativo Linux para ARM64 y x86_64, en español, creado por Borja Candel sobre Arch Linux, con el escritorio Golden Gate inspirado en macOS. Descarga la beta y pruébalo en VirtualBox.">
 <meta name="author" content="Borja Candel">
-<link rel="canonical" href="https://borjacandeel.github.io/bcos/">
+<link rel="canonical" href="https://borjacandel.es/bcos/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BC OS">
-<meta property="og:url" content="https://borjacandeel.github.io/bcos/">
+<meta property="og:url" content="https://borjacandel.es/bcos/">
 <meta property="og:title" content="BC OS — Sistema operativo Linux de Borja Candel">
 <meta property="og:description" content="Sistema operativo Linux para ARM64 y x86_64, en español, con el escritorio Golden Gate.">
-<meta property="og:image" content="https://borjacandeel.github.io/assets/projects/bcos/escritorio.webp">
+<meta property="og:image" content="https://borjacandel.es/assets/projects/bcos/escritorio.webp">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://borjacandeel.github.io/bcos/#app", "name": "BC OS", "alternateName": ["BCOS", "BC OS Golden Gate"], "description": "Sistema operativo Linux para ARM64 y x86_64, en español, con el escritorio Golden Gate.", "url": "https://borjacandeel.github.io/bcos/", "image": "https://borjacandeel.github.io/assets/projects/bcos/escritorio.webp", "screenshot": "https://borjacandeel.github.io/assets/projects/bcos/escritorio.webp", "applicationCategory": "OperatingSystem", "operatingSystem": "Linux (ARM64, x86_64)", "softwareVersion": "0.9.3-beta", "inLanguage": "es", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/borjacandeel/BC-OS/releases", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "@id": "https://borjacandeel.github.io/#borja", "name": "Borja Candel", "url": "https://borjacandeel.github.io/"}, "sameAs": ["https://github.com/borjacandeel/BC-OS"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Borja Candel", "item": "https://borjacandeel.github.io/"}, {"@type": "ListItem", "position": 2, "name": "BC OS", "item": "https://borjacandeel.github.io/bcos/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://borjacandel.es/bcos/#app", "name": "BC OS", "alternateName": ["BCOS", "BC OS Golden Gate"], "description": "Sistema operativo Linux para ARM64 y x86_64, en español, con el escritorio Golden Gate.", "url": "https://borjacandel.es/bcos/", "image": "https://borjacandel.es/assets/projects/bcos/escritorio.webp", "screenshot": "https://borjacandel.es/assets/projects/bcos/escritorio.webp", "applicationCategory": "OperatingSystem", "operatingSystem": "Linux (ARM64, x86_64)", "softwareVersion": "0.9.3-beta", "inLanguage": "es", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/borjacandeel/BC-OS/releases", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "@id": "https://borjacandel.es/#borja", "name": "Borja Candel", "url": "https://borjacandel.es/"}, "sameAs": ["https://github.com/borjacandeel/BC-OS"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Borja Candel", "item": "https://borjacandel.es/"}, {"@type": "ListItem", "position": 2, "name": "BC OS", "item": "https://borjacandel.es/bcos/"}]}]}</script>
 <link rel="icon" href="../assets/projects/bcos/icono.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/projects/bcos/icono.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,6 @@ button{font:inherit;color:inherit}
 .skip:focus{left:12px}
 .mark{display:inline-block;width:auto;aspect-ratio:2103/856;background:currentColor;-webkit-mask:url(../assets/logo-bc.svg) center/contain no-repeat;mask:url(../assets/logo-bc.svg) center/contain no-repeat}
 
-/* nav */
 .lg-refract .nav{backdrop-filter:url(#lg-pill) blur(10px) saturate(210%) brightness(1.05)}
 .nav{position:fixed;top:12px;left:50%;z-index:50;width:min(1120px,calc(100% - 24px));transform:translateX(-50%);height:52px;padding:0 8px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:26px;background:var(--glass);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow);-webkit-backdrop-filter:blur(22px) saturate(200%);backdrop-filter:blur(22px) saturate(200%);animation:navin .8s var(--spring) .05s both}
 @keyframes navin{from{opacity:0;transform:translate(-50%,-16px) scale(.96)}to{opacity:1;transform:translate(-50%,0)}}
@@ -79,7 +78,6 @@ button{font:inherit;color:inherit}
 .btn svg{width:18px;height:18px;fill:currentColor}
 @media (max-width:560px){.nav .btn-sm span{display:none}.brand span{display:none}}
 
-/* hero */
 .hero{position:relative;padding:150px 0 40px;text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-10% -20% auto;height:80%;pointer-events:none;background:radial-gradient(50% 50% at 30% 20%,rgba(47,123,255,.18),transparent 70%),radial-gradient(45% 45% at 72% 10%,rgba(191,90,242,.14),transparent 70%)}
 .hero .wrap{position:relative}
@@ -95,7 +93,6 @@ button{font:inherit;color:inherit}
 .in:nth-child(2){animation-delay:.08s}.in:nth-child(3){animation-delay:.16s}.in:nth-child(4){animation-delay:.24s}.in:nth-child(5){animation-delay:.32s}.in:nth-child(6){animation-delay:.4s}
 @keyframes rise{from{opacity:0;filter:blur(10px);transform:translateY(24px) scale(.97)}to{opacity:1;filter:none;transform:none}}
 
-/* laptop */
 .laptop{position:relative;perspective:1800px;padding:0 5%;max-width:1040px;margin:64px auto 0}
 .laptop::after{content:"";position:absolute;left:3%;right:3%;bottom:-28px;height:32px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);filter:blur(7px);z-index:-1}
 .lid{position:relative;padding:2.2% 2% 2.6%;border-radius:22px 22px 4px 4px;background:#0c0c0e;box-shadow:inset 0 0 0 1.5px #3b3b40,inset 0 0 0 3px #050506;transform:rotateX(var(--tilt,0deg));transform-origin:50% 100%;will-change:transform}
@@ -112,7 +109,6 @@ button{font:inherit;color:inherit}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .base{background:linear-gradient(180deg,#5a5a5f,#3b3b3f 45%,#232326)}:root:not([data-theme="light"]) .base::before{background:linear-gradient(90deg,#2c2c30,#6a6a70 50%,#2c2c30)}:root:not([data-theme="light"]) .base span{background:linear-gradient(#2a2a2d,#444448)}}
 :root[data-theme="dark"] .base{background:linear-gradient(180deg,#5a5a5f,#3b3b3f 45%,#232326)}:root[data-theme="dark"] .base::before{background:linear-gradient(90deg,#2c2c30,#6a6a70 50%,#2c2c30)}:root[data-theme="dark"] .base span{background:linear-gradient(#2a2a2d,#444448)}
 
-/* sections */
 .sec{padding:clamp(80px,11vw,140px) 0}
 .alt{background:var(--bg-alt);--card:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .alt{--card:#1c1c1e}}
@@ -124,15 +120,13 @@ button{font:inherit;color:inherit}
 [data-reveal]{opacity:0;transform:translateY(28px) scale(.985);filter:blur(6px);transition:opacity .8s ease,transform .9s var(--spring),filter .7s ease;transition-delay:var(--d,0s)}
 [data-reveal].shown{opacity:1;transform:none;filter:none}
 
-/* statement */
 .statement{position:relative;height:300vh}
 .st-sticky{position:sticky;top:0;height:100vh;height:100lvh;display:grid;place-items:center;overflow:hidden}
-.st{grid-area:1/1;margin:0;padding:0 24px;text-align:center;font-size:clamp(56px,13vw,210px);font-weight:800;line-height:1;letter-spacing:-.055em;opacity:0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;will-change:transform,opacity,filter}
+.st{grid-area:1/1;margin:0;padding:.04em 24px .18em;text-align:center;font-size:clamp(56px,13vw,210px);font-weight:800;line-height:1;letter-spacing:-.055em;opacity:0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;will-change:transform,opacity,filter}
 .st:nth-child(1){background-image:linear-gradient(100deg,#0a84ff,#5e5ce6)}
 .st:nth-child(2){background-image:linear-gradient(100deg,#bf5af2,#ff375f)}
 .st:nth-child(3){background-image:linear-gradient(100deg,#ff9f0a,#ffd60a)}
 
-/* story */
 .story{display:grid;gap:28px;margin-top:clamp(40px,6vw,72px)}
 .steps{list-style:none;padding:0;display:grid;gap:28px}
 .step .n{font-size:.8125rem;font-weight:700;color:var(--accent);letter-spacing:.04em}
@@ -155,7 +149,6 @@ button{font:inherit;color:inherit}
 .stage .laptop{margin:0;padding:0 5%}
 }
 
-/* bento */
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:clamp(40px,6vw,64px)}
 .tile{position:relative;grid-column:span 2;padding:26px;border-radius:var(--r);background:var(--card);overflow:hidden;transition:transform .5s var(--spring),box-shadow .5s var(--spring)}
 .tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
@@ -169,7 +162,6 @@ button{font:inherit;color:inherit}
 @media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile,.tile.wide,.tile.big{grid-column:span 2}}
 @media (min-width:600px) and (max-width:900px){.tile{grid-column:span 1}}
 
-/* gallery */
 .gallery{display:flex;gap:18px;overflow-x:auto;padding:8px 24px 24px;margin:clamp(36px,5vw,56px) -24px 0;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:thin}
 .gallery figure{flex:none;margin:0;width:min(78vw,620px);scroll-snap-align:start}
 .gallery img{border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.22);aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .6s var(--spring)}
@@ -179,7 +171,6 @@ button{font:inherit;color:inherit}
 
 
 
-/* Finder window with every wallpaper */
 .finder{margin-top:clamp(36px,5vw,56px);border-radius:14px;overflow:hidden;text-align:left;background:var(--fwin);box-shadow:0 40px 100px rgba(0,0,0,.28),0 0 0 .5px var(--fedge);display:grid;grid-template-columns:200px 1fr;grid-template-rows:auto 1fr auto;height:min(78vh,720px)}
 :root{--fwin:#fff;--fside:rgba(236,236,240,.92);--fbar:#f6f6f8;--fedge:rgba(0,0,0,.18);--fsel:#0a84ff;--fhov:rgba(0,0,0,.05)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fwin:#1e1e20;--fside:rgba(40,40,44,.92);--fbar:#2a2a2d;--fedge:rgba(255,255,255,.14);--fhov:rgba(255,255,255,.06)}}
@@ -221,7 +212,6 @@ button{font:inherit;color:inherit}
 .f-status a{font-weight:600}
 .f-dl{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:760px){.finder{grid-template-columns:1fr;height:auto}.f-side{grid-row:auto;display:flex;gap:6px;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--sep)}.f-side h4,.f-lights{display:none}.f-side button{width:auto;flex:none;white-space:nowrap;background:var(--fill);border-radius:980px;padding:6px 12px}.f-side button em{margin-left:4px}.f-grid{max-height:70vh}.f-zoom{display:none}.f-title{font-size:.875rem}}
-/* Quick Look */
 .ql{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);animation:qlin .3s ease}
 @keyframes qlin{from{opacity:0}}
 .ql-win{width:min(1200px,100%);border-radius:14px;overflow:hidden;background:var(--fwin);box-shadow:0 40px 120px rgba(0,0,0,.5),0 0 0 .5px var(--fedge);animation:qlpop .45s var(--spring)}
@@ -237,7 +227,6 @@ button{font:inherit;color:inherit}
 .ql-img .prev{left:14px}.ql-img .next{right:14px}
 .ql-meta{padding:10px 14px;font-size:.75rem;color:var(--label-2);text-align:center}
 
-/* compare */
 .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin-top:clamp(36px,5vw,56px)}
 .cmp{padding:30px;border-radius:var(--r);background:var(--card)}
 .cmp h3{font-size:1.75rem;font-weight:800;letter-spacing:-.03em}
@@ -246,7 +235,6 @@ button{font:inherit;color:inherit}
 .cmp li{display:flex;gap:10px}
 .cmp li::before{content:"";flex:none;width:8px;height:8px;margin-top:.55em;border-radius:50%;background:var(--c)}
 
-/* specs */
 .specs{margin-top:clamp(36px,5vw,56px);border-radius:var(--r);background:var(--card);overflow:hidden}
 .specs div{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:16px;padding:18px 26px;border-top:1px solid var(--sep)}
 .specs div:first-child{border-top:0}
@@ -254,13 +242,11 @@ button{font:inherit;color:inherit}
 .specs dd{margin:0;color:var(--label-2)}
 @media (max-width:600px){.specs div{grid-template-columns:1fr;gap:4px}}
 
-/* keys */
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px 28px;margin-top:clamp(32px,5vw,48px)}
 .key{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--sep);color:var(--label-2)}
 .combo{display:inline-flex;gap:5px;flex-wrap:wrap}
 kbd{display:inline-grid;place-items:center;min-width:30px;height:28px;padding:0 8px;border-radius:7px;background:var(--bg);box-shadow:inset 0 -2px 0 var(--sep),0 0 0 1px var(--sep);font:600 .8125rem/1 var(--font);color:var(--label)}
 
-/* timeline */
 .tl{list-style:none;padding:0;margin-top:clamp(36px,5vw,56px);position:relative}
 .tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--fill-2))}
 .tl li{position:relative;padding:0 0 26px 44px}
@@ -270,7 +256,6 @@ kbd{display:inline-grid;place-items:center;min-width:30px;height:28px;padding:0 
 .tl em{margin-left:8px;font-style:normal;font-size:.8125rem;font-weight:600;color:var(--label-2)}
 .tl p{margin-top:4px;color:var(--label-2);font-size:.9375rem;max-width:70ch}
 
-/* download */
 .dl{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin-top:clamp(36px,5vw,56px)}
 .dl-card{padding:30px;border-radius:var(--r);background:var(--card)}
 .dl-card h3{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
@@ -290,7 +275,6 @@ footer a:hover{color:var(--label)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}.in,[data-reveal]{opacity:1;transform:none;filter:none}.statement{height:auto}.st-sticky{position:static;height:auto;display:grid;gap:12px;padding:80px 0}.st{grid-area:auto;opacity:1}}
 @media (prefers-reduced-transparency:reduce){.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
-/* Rendimiento (BC Rendering Engine): gráfico de mejora */
 .perf{--bar:#0071e3;margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .perf{--bar:#2f7bff}}
 :root[data-theme="dark"] .perf{--bar:#2f7bff}
@@ -321,7 +305,6 @@ footer a:hover{color:var(--label)}
 .perf figure.wide img{max-width:100%}
 @media (max-width:560px){.bars li{grid-template-columns:minmax(0,1fr) 3.6rem}.bars .lb{grid-column:1/-1}}
 
-/* Terminal de muestra (tarjeta «Terminal como la de macOS») */
 .term{margin-top:18px;border-radius:14px;overflow:hidden;background:rgba(28,30,40,.92);box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 0 .5px rgba(255,255,255,.12)}
 .term .tbar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(255,255,255,.06);font:600 12px/1 var(--font);color:#c9cdd8}
 .term .tbar i{width:12px;height:12px;border-radius:50%;display:block}
@@ -735,7 +718,6 @@ BC OS ya estaba al día: no hace falta reiniciar.
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const html = document.documentElement;
 
-  /* theme: shared with the portfolio */
   const sys = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => { const t = html.getAttribute('data-theme'); return t ? t === 'dark' : sys.matches; };
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -750,14 +732,12 @@ BC OS ya estaba al día: no hace falta reiniciar.
     document.startViewTransition(apply).ready.then(() => html.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
   });
 
-  /* reveal */
   if (reduce) $$('[data-reveal]').forEach(el => el.classList.add('shown'));
   else {
     const io = new IntersectionObserver((es) => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('shown'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     $$('[data-reveal]').forEach(el => io.observe(el));
   }
 
-  /* smooth scrolling (desktop) */
   let lenis = null;
   if (!reduce && fine) {
     const s = document.createElement('script'); s.src = '../assets/vendor/lenis-1.1.13.min.js';
@@ -770,7 +750,6 @@ BC OS ya estaba al día: no hace falta reiniciar.
     if (lenis) lenis.scrollTo(id === '#top' ? 0 : t, { duration: 1.4 }); else window.scrollTo({ top: id === '#top' ? 0 : t.getBoundingClientRect().top + scrollY, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
-  /* scroll-driven pieces */
   const heroLap = document.querySelector('[data-hero-laptop]'), heroLid = heroLap.querySelector('.lid');
   const sts = $$('[data-st]'), stSec = document.querySelector('.statement');
   const steps = $$('.step'), shots = $$('.shot'), dots = $$('.dots span'), storyLid = document.querySelector('[data-story-lid]');
@@ -779,7 +758,7 @@ BC OS ya estaba al día: no hace falta reiniciar.
   const frame = () => {
     const vh = innerHeight;
     if (!reduce) {
-      const r = heroLap.getBoundingClientRect();                       /* the lid opens and the laptop comes forward */
+      const r = heroLap.getBoundingClientRect();
       const p = clamp01((vh - r.top) / (vh * .9));
       heroLid.style.setProperty('--tilt', ((1 - ease(p)) * -28).toFixed(2) + 'deg');
       heroLap.style.transform = `translate3d(0,${(1 - ease(p)) * 40}px,0) scale(${.92 + .08 * ease(p)})`;
@@ -811,7 +790,6 @@ BC OS ya estaba al día: no hace falta reiniciar.
   frame();
 })();
 
-  /* Finder: every wallpaper, Quick Look and downloads */
   (() => {
     const ITEMS = [{"id": "aurora-boreal", "n": "Aurora boreal", "c": "paisajes", "l": false, "w": 3840, "h": 2160, "kb": 483, "f": "aurora-boreal.jpg"}, {"id": "bosque-noche", "n": "Bosque de noche", "c": "paisajes", "l": false, "w": 3840, "h": 2160, "kb": 450, "f": "bosque-noche.jpg"}, {"id": "bosque-niebla", "n": "Bosque en la niebla", "c": "paisajes", "l": true, "w": 3840, "h": 2160, "kb": 485, "f": "bosque-niebla.jpg"}, {"id": "bruma-verde", "n": "Bruma verde", "c": "paisajes", "l": false, "w": 3840, "h": 2160, "kb": 430, "f": "bruma-verde.jpg"}, {"id": "lago-claro", "n": "Lago", "c": "paisajes", "l": true, "w": 3840, "h": 2160, "kb": 475, "f": "lago-claro.jpg"}, {"id": "lago-noche", "n": "Lago de noche", "c": "paisajes", "l": false, "w": 3840, "h": 2160, "kb": 424, "f": "lago-noche.jpg"}, {"id": "luna", "n": "Luna", "c": "paisajes", "l": false, "w": 3840, "h": 2160, "kb": 404, "f": "luna.jpg"}, {"id": "nieve", "n": "Nieve", "c": "paisajes", "l": true, "w": 3840, "h": 2160, "kb": 407, "f": "nieve.jpg"}, {"id": "pinar-alba", "n": "Pinar al alba", "c": "paisajes", "l": true, "w": 3840, "h": 2160, "kb": 466, "f": "pinar-alba.jpg"}, {"id": "salvia", "n": "Salvia", "c": "paisajes", "l": true, "w": 3840, "h": 2160, "kb": 467, "f": "salvia.jpg"}, {"id": "amanecer", "n": "Amanecer", "c": "ondas", "l": true, "w": 3840, "h": 2160, "kb": 244, "f": "amanecer.jpg"}, {"id": "atardecer", "n": "Atardecer", "c": "ondas", "l": false, "w": 3840, "h": 2160, "kb": 361, "f": "atardecer.jpg"}, {"id": "aurora", "n": "Aurora", "c": "ondas", "l": false, "w": 3840, "h": 2160, "kb": 358, "f": "aurora.jpg"}, {"id": "bosque", "n": "Bosque", "c": "ondas", "l": false, "w": 3840, "h": 2160, "kb": 357, "f": "bosque.jpg"}, {"id": "carbon", "n": "Carbón", "c": "ondas", "l": false, "w": 3840, "h": 2160, "kb": 348, "f": "carbon.jpg"}, {"id": "lavanda", "n": "Lavanda", "c": "ondas", "l": true, "w": 3840, "h": 2160, "kb": 242, "f": "lavanda.jpg"}, {"id": "menta", "n": "Menta", "c": "ondas", "l": true, "w": 3840, "h": 2160, "kb": 240, "f": "menta.jpg"}, {"id": "niebla", "n": "Niebla", "c": "ondas", "l": true, "w": 3840, "h": 2160, "kb": 189, "f": "niebla.jpg"}, {"id": "noche", "n": "Noche", "c": "ondas", "l": false, "w": 3840, "h": 2160, "kb": 272, "f": "noche.jpg"}, {"id": "ondas", "n": "Ondas", "c": "ondas", "l": false, "w": 3840, "h": 2160, "kb": 418, "f": "ondas.jpg"}, {"id": "rubi", "n": "Rubí", "c": "ondas", "l": false, "w": 3840, "h": 2160, "kb": 358, "f": "rubi.jpg"}, {"id": "anillos", "n": "Anillos", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 619, "f": "anillos.jpg"}, {"id": "arcos", "n": "Arcos", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 810, "f": "arcos.jpg"}, {"id": "bruma", "n": "Bruma", "c": "formas", "l": true, "w": 3840, "h": 2160, "kb": 421, "f": "bruma.jpg"}, {"id": "burbujas", "n": "Burbujas", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 514, "f": "burbujas.jpg"}, {"id": "cinta", "n": "Cinta", "c": "formas", "l": true, "w": 3840, "h": 2160, "kb": 674, "f": "cinta.jpg"}, {"id": "colinas", "n": "Colinas", "c": "formas", "l": true, "w": 3840, "h": 2160, "kb": 459, "f": "colinas.jpg"}, {"id": "cristal", "n": "Cristal líquido", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 557, "f": "cristal.jpg"}, {"id": "cuarzo", "n": "Cuarzo", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 505, "f": "cuarzo.jpg"}, {"id": "dunas-claro", "n": "Dunas (por defecto)", "c": "paisajes", "l": true, "w": 3840, "h": 2160, "kb": 700, "f": "dunas-claro.jpg"}, {"id": "dunas", "n": "Dunas suaves", "c": "formas", "l": true, "w": 3840, "h": 2160, "kb": 488, "f": "dunas.jpg"}, {"id": "dunas-noche", "n": "Dunas de noche", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 463, "f": "dunas-noche.jpg"}, {"id": "eclipse", "n": "Eclipse", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 516, "f": "eclipse.jpg"}, {"id": "esferas", "n": "Esferas", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 500, "f": "esferas.jpg"}, {"id": "esferas-luz", "n": "Esferas claras", "c": "formas", "l": true, "w": 3840, "h": 2160, "kb": 538, "f": "esferas-luz.jpg"}, {"id": "horizonte", "n": "Horizonte", "c": "formas", "l": true, "w": 3840, "h": 2160, "kb": 398, "f": "horizonte.jpg"}, {"id": "nebulosa", "n": "Nebulosa", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 485, "f": "nebulosa.jpg"}, {"id": "pliegues", "n": "Pliegues", "c": "formas", "l": true, "w": 3840, "h": 2160, "kb": 497, "f": "pliegues.jpg"}, {"id": "petalos", "n": "Pétalos", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 490, "f": "petalos.jpg"}, {"id": "seda", "n": "Seda", "c": "formas", "l": true, "w": 3840, "h": 2160, "kb": 579, "f": "seda.jpg"}, {"id": "topografia", "n": "Topografía", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 649, "f": "topografia.jpg"}, {"id": "orbita", "n": "Órbita", "c": "formas", "l": false, "w": 3840, "h": 2160, "kb": 582, "f": "orbita.jpg"}, {"id": "grafito", "n": "Grafito", "c": "clasicos", "l": false, "w": 1920, "h": 1200, "kb": 72, "f": "grafito.jpg"}, {"id": "medianoche", "n": "Medianoche", "c": "clasicos", "l": false, "w": 1920, "h": 1200, "kb": 63, "f": "medianoche.jpg"}, {"id": "montanas", "n": "Montañas", "c": "clasicos", "l": false, "w": 1920, "h": 1080, "kb": 115, "f": "montanas.jpg"}, {"id": "oceano", "n": "Océano", "c": "clasicos", "l": false, "w": 1920, "h": 1200, "kb": 77, "f": "oceano.jpg"}, {"id": "plata", "n": "Plata", "c": "clasicos", "l": true, "w": 1920, "h": 1200, "kb": 77, "f": "plata.jpg"}];
     const base = '../assets/projects/bcos/fondos/';
@@ -849,7 +827,6 @@ BC OS ya estaba al día: no hace falta reiniciar.
     search.addEventListener('input', draw);
     zoom.addEventListener('input', () => grid.style.setProperty('--ic', zoom.value + 'px'));
 
-    /* Quick Look */
     let ql = null, qi = 0;
     const download = async (x, a) => {
       try {

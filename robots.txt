@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://borjacandeel.github.io/sitemap.xml
+Sitemap: https://borjacandel.es/sitemap.xml
