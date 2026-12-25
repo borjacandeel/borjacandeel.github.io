@@ -617,6 +617,23 @@ BC OS ya estaba al día: no hace falta reiniciar.
             <tr><td>CPU al arrancar</td><td>495 ms</td><td>590 ms</td><td>+19 %</td></tr>
         </tbody></table>
       </details>
+      <details open><summary>Nada de golpe: cambios secos en el mismo recorrido por todo el sistema</summary>
+        <table><thead><tr><th>Dónde</th><th>Antes</th><th>Ahora</th></tr></thead><tbody>
+            <tr><td>Archivos</td><td>30</td><td>3</td></tr>
+            <tr><td>Calendario</td><td>24</td><td>0</td></tr>
+            <tr><td>Notas y Recordatorios</td><td>24</td><td>0</td></tr>
+            <tr><td>Fotos y Vista previa</td><td>17</td><td>0</td></tr>
+            <tr><td>Correo y Contactos</td><td>14</td><td>0</td></tr>
+            <tr><td>Música, Reloj, Calculadora y Contraseñas</td><td>19</td><td>0</td></tr>
+            <tr><td>Monitor de Actividad</td><td>20</td><td>4</td></tr>
+            <tr><td>Aplicaciones</td><td>31</td><td>1</td></tr>
+            <tr><td>Spotlight</td><td>9</td><td>7</td></tr>
+            <tr><td>Centro de control, bloqueo, avisos y escritorio</td><td>26</td><td>4</td></tr>
+            <tr><td><b>Total</b></td><td>214</td><td><b>19</b></td></tr>
+            <tr><td><b>Fuerza de los cambios</b></td><td colspan="2"><b>−99 %</b></td></tr>
+        </tbody></table>
+        <p style="margin:12px 0 0;color:var(--label-2);font-size:.9375rem">50 recorridos con ratón, teclado y menús, dibujados a paso fijo y comparados fotograma a fotograma. Lo que queda son datos en vivo y matices que no se distinguen a simple vista.</p>
+      </details>
       <details><summary>Apps a 60 fps: peor parón con un cuarto de potencia</summary>
         <table><thead><tr><th>Qué</th><th>Antes</th><th>Ahora</th><th>Cambio</th></tr></thead><tbody>
             <tr><td>Calendario ▸ Año</td><td>125 ms</td><td>18 ms</td><td>−86 %</td></tr>
@@ -664,7 +681,7 @@ BC OS ya estaba al día: no hace falta reiniciar.
     <p class="eyebrow" data-reveal>Versiones</p>
     <h2 class="h2" data-reveal>De alpha a beta, paso a paso.</h2>
     <ol class="tl">
-      <li class="now" data-reveal><b>0.9.33-beta</b><em>prerelease · última imagen · ISO y <code>sudo bc-actualizar</code></em><p>Liquid Glass más fiel y legible, con «Abismo» como fondo de serie y otros nueve de cristal. Las apps se abren entre 2 y 6 veces antes y las animaciones siguen los Hz del monitor. Los discos USB salen solos en el escritorio, Vista rápida con Espacio como en macOS, esquinas redondeadas y botones de ventana también en Mousepad y las apps Qt, menú de arranque nuevo y VirtualBox con portapapeles y carpetas compartidas. Además: Música con carátulas y letra, la IP a un clic, tu foto en el inicio de sesión, iconos tintados, apps Qt ajenas con el aspecto de BC, uso completo con el teclado, Archivos con ⌘Z también para lo pegado, cambio de tamaño de ventanas más fluido y actualizaciones que bajan solo lo que cambia. Ya instalada en un PC real junto a Windows 10, y con lo que salió de ahí: el inicio de sesión va en la pantalla principal si hay varias, el efecto genio llega también a las gráficas lentas, las miniaturas del Dock salen limpias, y si el menú de arranque no ve el disco de Windows, lo abre el propio firmware (esto último, probado en máquina virtual).</p></li>
+      <li class="now" data-reveal><b>0.9.33-beta</b><em>prerelease · última imagen · ISO y <code>sudo bc-actualizar</code></em><p>Liquid Glass más fiel y legible, con «Abismo» como fondo de serie y otros nueve de cristal. Las apps se abren entre 2 y 6 veces antes y las animaciones siguen los Hz del monitor. Los discos USB salen solos en el escritorio, Vista rápida con Espacio como en macOS, esquinas redondeadas y botones de ventana también en Mousepad y las apps Qt, menú de arranque nuevo y VirtualBox con portapapeles y carpetas compartidas. Además: Música con carátulas y letra, la IP a un clic, tu foto en el inicio de sesión, iconos tintados, apps Qt ajenas con el aspecto de BC, uso completo con el teclado, Archivos con ⌘Z también para lo pegado, cambio de tamaño de ventanas más fluido, nada que aparezca o cambie de golpe en ninguna app ni panel, y actualizaciones que bajan solo lo que cambia. Ya instalada en un PC real junto a Windows 10, y con lo que salió de ahí: el inicio de sesión va en la pantalla principal si hay varias, el efecto genio llega también a las gráficas lentas, las miniaturas del Dock salen limpias, y si el menú de arranque no ve el disco de Windows, lo abre el propio firmware (esto último, probado en máquina virtual).</p></li>
       <li data-reveal><b>0.9.32-beta</b><em>prerelease · ISO y VDI</em><p>Para instalar en un PC de verdad, junto a Windows: el instalador enseña qué disco tiene Windows, bloquea en solo lectura todos los que no eliges y añade Windows 10 y 11 al menú de arranque, en equipos BIOS y UEFI. En PCs antiguos el disco se prepara como lo espera su BIOS. TRIM semanal en los SSD y reloj sin descuadres. Comprobado en QEMU con dos discos y un Windows simulado; sin probar aún con un Windows real.</p></li>
       <li data-reveal><b>0.9.31-beta</b><em>prerelease · ISO y VDI</em><p>El sistema por dentro, con lo que le conviene de CachyOS, en ARM64 y x86_64: sonido con prioridad en tiempo real, Wi-Fi con el país puesto, más memoria comprimida, copias grandes en tandas menores, USB que se expulsan enseguida y apagado más rápido. Llega también a los equipos ya instalados. Al instalar en VirtualBox, el arranque lleva el mismo controlador gráfico que la imagen. Comprobado en QEMU; sin medir en equipos reales.</p></li>
       <li data-reveal><b>0.9.30-beta</b><em>prerelease · ISO y VDI</em><p>La mayor hasta ahora. Asistente, Envío cercano compatible con LocalSend, Vista previa que copia texto y sujetos, borra objetos y crea Recuerdos, huella y autorización propias, interfaz en inglés completa y ventana «Novedades». Archivos, Calendario, Ajustes, Aplicaciones, Centro de control, notificaciones, Dock y Terminal rehechos con las medidas de macOS 27. Dibujar cada fotograma cuesta 2,6 veces menos de media y el tema de GRUB ya se ve. Colección de fondos «Invierno 2026», barra nueva en bspwm y textos del escritorio legibles sobre cualquier fondo.</p></li>
