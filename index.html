@@ -1669,10 +1669,10 @@ sistemas  redes  ciberseguridad  automatización  ia
       band.classList.add('js');
       const rows = Array.from(band.querySelectorAll('.band-track'));
       const st = rows.map((r, i) => ({ el: r, x: 0, dir: i % 2 ? 1 : -1, half: 0 }));
-      const measure = () => st.forEach(s_ => { s_.half = s_.el.scrollWidth / 2; });
-      on(window, 'resize', measure);
+      const bro = new ResizeObserver(es => es.forEach(en => { const s_ = st.find(x => x.el === en.target); if (s_) s_.half = en.contentRect.width / 2; }));
+      rows.forEach(r => bro.observe(r));
       let lastY = scrollY, lastT = performance.now(), boost = 0, vis = false, bandRaf = 0;
-      const bio = new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (vis && !st[0].half) measure(); if (!vis) after.band = null; else if (!bandRaf && !after.band) bandRaf = requestAnimationFrame(loop); }, { rootMargin: '100px' });
+      const bio = new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (!vis) after.band = null; else if (!bandRaf && !after.band) bandRaf = requestAnimationFrame(loop); }, { rootMargin: '100px' });
       const loop = (now) => {
         const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
         const v = (scrollY - lastY) / Math.max(dt, 0.001); lastY = scrollY;
@@ -1689,7 +1689,7 @@ sistemas  redes  ciberseguridad  automatización  ia
         bandRaf = vis ? requestAnimationFrame(loop) : 0;
       };
       bio.observe(band);
-      this._cleanup.push(() => { bio.disconnect(); cancelAnimationFrame(bandRaf); after.band = null; });
+      this._cleanup.push(() => { bio.disconnect(); bro.disconnect(); cancelAnimationFrame(bandRaf); after.band = null; });
     }
 
     if (fine) on(document, 'pointermove', (e) => {
