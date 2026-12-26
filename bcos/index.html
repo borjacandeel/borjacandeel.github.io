@@ -472,6 +472,9 @@ BC OS ya estaba al día: no hace falta reiniciar.
       <figure><img src="../assets/projects/bcos/more/camara-video-qr.webp" alt="Cámara grabando un vídeo y leyendo un código QR" loading="lazy" width="1600" height="1000"><figcaption><b>Vídeo y códigos QR</b>Graba con sonido y se conecta a una Wi-Fi al enseñarle el código.</figcaption></figure>
       <figure><img src="../assets/projects/bcos/more/copias.webp" alt="Copias de seguridad: volver a una versión anterior" loading="lazy" width="1600" height="1000"><figcaption><b>Copias de seguridad</b>Vuelve atrás en el tiempo y recupera lo que borraste.</figcaption></figure>
       <figure><img src="../assets/projects/bcos/more/copias-ajustes.webp" alt="Ajustes de las copias de seguridad" loading="lazy" width="1600" height="1000"><figcaption><b>Automáticas</b>Cada hora, en un disco externo, y solo lo que cambia.</figcaption></figure>
+      <figure><img src="../assets/projects/bcos/more/copias-cifradas.webp" alt="Preparar un disco de copias con contraseña y abrir uno cifrado" loading="lazy" width="1600" height="1000"><figcaption><b>Copias cifradas</b>Con contraseña, para que nadie más pueda leer el disco.</figcaption></figure>
+      <figure><img src="../assets/projects/bcos/more/menus-cualquier-app.webp" alt="Mousepad con sus propios menús en la barra de arriba" loading="lazy" width="1600" height="1000"><figcaption><b>Cualquier programa</b>Sus menús en la barra, y su ventana con semáforo y esquinas de BC.</figcaption></figure>
+      <figure><img src="../assets/projects/bcos/more/apps-oficina.webp" alt="LightCraft, GridCraft, PdfCraft y WordCraft abiertas a la vez" loading="lazy" width="1600" height="1000"><figcaption><b>Documentos, hojas, PDF y RAW</b>WordCraft, GridCraft, PdfCraft y LightCraft, de serie y en castellano.</figcaption></figure>
       <figure><img src="../assets/projects/bcos/more/puntero.webp" alt="Tamaño y colores del puntero" loading="lazy" width="1600" height="1000"><figcaption><b>Puntero propio</b>Redondeado, con el tamaño y los colores que quieras.</figcaption></figure>
       <figure><img src="../assets/projects/bcos/more/red-ip.webp" alt="Panel de red con la dirección IP" loading="lazy" width="1600" height="1000"><figcaption><b>Tu IP a un clic</b>Al pulsar en Ethernet o Wi-Fi; un clic la copia.</figcaption></figure>
       <figure><img src="../assets/projects/bcos/more/reproduciendo.webp" alt="Música en la vista Reproduciendo" loading="lazy" width="1600" height="1033"><figcaption><b>Reproduciendo</b>A ventana completa, con letra y cola.</figcaption></figure>
@@ -545,7 +548,7 @@ BC OS ya estaba al día: no hace falta reiniciar.
     <h2 class="h2" data-reveal>Hyprland cuando hay GPU.<br>sway cuando no.</h2>
     <div class="compare">
       <article class="cmp" data-reveal style="--c:#58e1ff"><span class="k" style="background:rgba(88,225,255,.16);color:#0a9bbd">Con aceleración 3D</span><h3>Hyprland</h3><ul><li>Apertura con muelle, cierre que encoge y desvanece y Spaces que se deslizan.</li><li>Desenfoque real detrás del vidrio, sombras y esquinas continuas.</li><li>Gestos de 3 dedos que siguen al dedo.</li><li>Cualquier equipo con GPU, dedicada o integrada (también NVIDIA con nouveau); si no arranca, pasa solo a sway.</li></ul></article>
-      <article class="cmp" data-reveal style="--c:#ffbc00;--d:.08s"><span class="k" style="background:rgba(255,188,0,.16);color:#b58300">Por software</span><h3>sway</h3><ul><li>Entra solo cuando no hay 3D (por ejemplo VirtualBox en Mac ARM), o si Hyprland fallara.</li><li>Esquinas redondeadas con swayfx por software, desactivables si va lento.</li><li>El vidrio refleja el fondo desenfocado.</li><li>Se puede forzar con <code>~/.config/bc/compositor</code>.</li></ul></article>
+      <article class="cmp" data-reveal style="--c:#ffbc00;--d:.08s"><span class="k" style="background:rgba(255,188,0,.16);color:#b58300">Por software</span><h3>sway</h3><ul><li>Entra solo cuando no hay 3D (por ejemplo VirtualBox en Mac ARM), o si Hyprland fallara.</li><li>Una versión propia: semáforo, esquinas redondas, sombra y animaciones en la ventana de cualquier programa.</li><li>El vidrio refleja el fondo desenfocado.</li><li>Se puede forzar con <code>~/.config/bc/compositor</code>.</li></ul></article>
     </div>
 
 
@@ -555,7 +558,7 @@ BC OS ya estaba al día: no hace falta reiniciar.
     <div class="engine" data-reveal>
       <div><h3>BC Hardware Intelligence</h3><p>En BC Core (Rust): sondea <code>/proc</code> y <code>/sys</code>, guarda el perfil con huella y avisa por D-Bus cuando cambia el nivel.</p></div>
       <div><h3>BC Adaptive Renderer</h3><p>En cada app (Qt): elige Vulkan, OpenGL o software y ajusta lente, desenfoque, sombras, genio y animaciones.</p></div>
-      <div><h3>Compositor</h3><p>Desenfoque, sombras y animaciones de Hyprland y swayfx según el nivel, en caliente y sin plugins.</p></div>
+      <div><h3>Compositor</h3><p>Desenfoque, sombras y animaciones de Hyprland y del sway de BC según el nivel, en caliente.</p></div>
       <div><h3>Recursos</h3><p>Fondo decodificado al tamaño de la pantalla, desenfoque guardado en disco y paneles que solo existen mientras están abiertos.</p></div>
     </div>
     <div class="perf" data-reveal>
@@ -651,7 +654,7 @@ BC OS ya estaba al día: no hace falta reiniciar.
     <h2 class="h2" data-reveal>Así está hecho.</h2>
     <dl class="specs" data-reveal>
       <div><dt>Base</dt><dd>Arch Linux ARM (aarch64) y Arch Linux (x86_64), kernel Linux estándar, systemd y pacman.</dd></div>
-      <div><dt>Gráficos</dt><dd>Wayland con Hyprland (3D) o sway / swayfx (por software), con <b>BC Rendering Engine</b>: un nivel de calidad para todo el sistema.</dd></div>
+      <div><dt>Gráficos</dt><dd>Wayland con Hyprland (3D) o el sway de BC (por software), con <b>BC Rendering Engine</b>: un nivel de calidad para todo el sistema.</dd></div>
       <div><dt>Escritorio</dt><dd><b>BC Shell</b> en Qt 6 / QML: un proceso «panel» con superficies layer-shell (barra, Dock, widgets, Spotlight, Mission Control) y las apps BC.</dd></div>
       <div><dt>Servicios</dt><dd><b>BC Core</b> en Rust sobre D-Bus: daemon, ajustes, actualizaciones, seguridad, hardware y rendimiento.</dd></div>
       <div><dt>Login</dt><dd>greetd con pantalla propia y tres sesiones: BC OS, BC clásico y Dotfiles (bspwm).</dd></div>
