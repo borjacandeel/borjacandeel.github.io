@@ -627,8 +627,8 @@ background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filt
 @media (max-width:640px){.pj-head .actions{display:grid;grid-template-columns:1.25fr 1fr;white-space:nowrap;gap:10px;width:100%;max-width:420px}.pj-head .actions .btn{min-height:50px;padding:0 12px;font-size:1rem}.pj-head .actions .btn-primary,.pj-head .actions .btn:last-child:nth-child(2){grid-column:1/-1}}
 
 .pj-steps{list-style:none;margin:0;padding:0;display:grid;gap:28px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pj-n{color:var(--accent)}}
-:root[data-theme="dark"] .pj-n{color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pj-n{color:var(--link)}}
+:root[data-theme="dark"] .pj-n{color:var(--link)}
 .pj-n{font-size:.8125rem;font-weight:700;color:#0066cc;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .pj-step h4{margin:6px 0 8px;font-size:1.375rem;font-weight:700;letter-spacing:-.022em;line-height:1.2}
 .pj-step p{font-size:1.0625rem;line-height:1.5;color:var(--label-2)}
@@ -637,8 +637,11 @@ background:var(--glass);border:1px solid var(--glass-edge);-webkit-backdrop-filt
 @media (min-width:960px){
 .pj-show{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:48px}
 .pj-steps{gap:0;padding:4vh 0 26vh}
-.pj-step{min-height:56vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transform:scale(.96);transform-origin:left center;transition:opacity .5s ease,transform .6s var(--spring)}
-.pj-step.on{opacity:1;transform:none}
+.pj-step{min-height:56vh;display:flex;flex-direction:column;justify-content:center;transform:scale(.94);transform-origin:left center;transition:transform .6s var(--spring)}
+.pj-step h4,.pj-step p,.pj-n{transition:color .5s ease}
+.pj-step:not(.on) h4,.pj-step:not(.on) .pj-n{color:var(--label-2)}
+.pj-step.on{transform:none}
+.pj-step.on p{color:var(--label)}
 .pj-step h4{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.03em;line-height:1.1}
 .pj-inline{display:none}
 .pj-stage{display:block;position:relative}
@@ -1199,7 +1202,7 @@ sistemas  redes  ciberseguridad  automatización  ia
         <div class="pj-stage" aria-hidden="true">
           <div class="pj-sticky">
             <div class="pj-device">
-              <div class="pj-lid"><i class="pj-cam"></i><div class="pj-screen"><img class="pj-shot on" data-pjshot="0" src="./assets/projects/bcos/escritorio.webp" alt="" width="1600" height="1000" decoding="async"><img class="pj-shot" data-pjshot="1" src="./assets/projects/bcos/control-center.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="pj-shot" data-pjshot="2" src="./assets/projects/bcos/aplicaciones.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="pj-shot" data-pjshot="3" src="./assets/projects/bcos/ventanas.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="pj-shot" data-pjshot="4" src="./assets/projects/bcos/spotlight.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="pj-shot" data-pjshot="5" src="./assets/projects/bcos/instalador.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span class="pj-glare"></span></div></div>
+              <div class="pj-lid"><i class="pj-cam"></i><div class="pj-screen"><img class="pj-shot on" data-pjshot="0" src="./assets/projects/bcos/escritorio.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="pj-shot" data-pjshot="1" src="./assets/projects/bcos/control-center.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="pj-shot" data-pjshot="2" src="./assets/projects/bcos/aplicaciones.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="pj-shot" data-pjshot="3" src="./assets/projects/bcos/ventanas.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="pj-shot" data-pjshot="4" src="./assets/projects/bcos/spotlight.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><img class="pj-shot" data-pjshot="5" src="./assets/projects/bcos/instalador.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span class="pj-glare"></span></div></div>
               <div class="pj-base"><span></span></div>
             </div>
             <div class="pj-dots"><span data-pjdot="0" class="on"></span><span data-pjdot="1"></span><span data-pjdot="2"></span><span data-pjdot="3"></span><span data-pjdot="4"></span><span data-pjdot="5"></span></div>
@@ -1311,7 +1314,7 @@ sistemas  redes  ciberseguridad  automatización  ia
 <footer>
   <div class="wrap">
     <strong class="foot-brand"><svg viewBox="0 0 2103.1 855.6" aria-hidden="true"><use href="#bc-logo"></use></svg>Borja Candel</strong>
-    <nav class="foot-links" aria-label="Páginas"><a href="./sobre-mi/">Sobre mí</a><a href="./habilidades/">Habilidades</a><a href="./experiencia/">Experiencia</a><a href="./proyectos/">Proyectos</a><a href="./bcos/">BC OS</a><a href="./dotfiles/">Dotfiles 2026</a><a href="./contacto/">Contacto</a></nav>
+    <nav class="foot-links" aria-label="Páginas"><a href="./sobre-mi/" aria-label="Página Sobre mí">Sobre mí</a><a href="./habilidades/" aria-label="Página Habilidades">Habilidades</a><a href="./experiencia/" aria-label="Página Experiencia">Experiencia</a><a href="./proyectos/" aria-label="Página Proyectos">Proyectos</a><a href="./bcos/">BC OS</a><a href="./dotfiles/">Dotfiles 2026</a><a href="./contacto/" aria-label="Página Contacto">Contacto</a></nav>
     <nav class="foot-links" aria-label="Perfiles"><a href="https://www.linkedin.com/in/borja-candel-2588b1202/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/borjacandeel" target="_blank" rel="noopener">GitHub</a><a href="mailto:contacto@borjacandel.es">contacto@borjacandel.es</a></nav>
     <span>© 2026 Borja Candel. Todos los derechos reservados.</span>
   </div>
@@ -1665,9 +1668,9 @@ sistemas  redes  ciberseguridad  automatización  ia
       const rows = Array.from(band.querySelectorAll('.band-track'));
       const st = rows.map((r, i) => ({ el: r, x: 0, dir: i % 2 ? 1 : -1, half: 0 }));
       const measure = () => st.forEach(s_ => { s_.half = s_.el.scrollWidth / 2; });
-      measure(); on(window, 'resize', measure);
+      on(window, 'resize', measure);
       let lastY = scrollY, lastT = performance.now(), boost = 0, vis = false, bandRaf = 0;
-      const bio = new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (!vis) after.band = null; else if (!bandRaf && !after.band) bandRaf = requestAnimationFrame(loop); }, { rootMargin: '100px' });
+      const bio = new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (vis && !st[0].half) measure(); if (!vis) after.band = null; else if (!bandRaf && !after.band) bandRaf = requestAnimationFrame(loop); }, { rootMargin: '100px' });
       const loop = (now) => {
         const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
         const v = (scrollY - lastY) / Math.max(dt, 0.001); lastY = scrollY;
@@ -1732,7 +1735,7 @@ sistemas  redes  ciberseguridad  automatización  ia
 
 
     const presEl = document.createElement('div');
-    presEl.className = 'pres'; presEl.setAttribute('role', 'toolbar'); presEl.setAttribute('aria-label', 'Controles de la presentación');
+    presEl.className = 'pres'; presEl.setAttribute('role', 'region'); presEl.setAttribute('aria-label', 'Controles de la presentación');
     presEl.innerHTML = '<div class="pres-bar"><span data-pres-fill></span></div>'
       + '<div class="pres-row">'
       + '<button type="button" class="pres-b" data-pp="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 6v12M8 12l9-6v12z"/></svg></button>'
