@@ -286,6 +286,8 @@ footer strong{color:var(--label);font-weight:600}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}40%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 
 @keyframes rise{from{opacity:0;filter:blur(12px);transform:translateY(24px) scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
+h1.in{opacity:1;animation-name:rise-title;animation-delay:0s}
+@keyframes rise-title{from{transform:translateY(24px) scale(.97)}to{transform:none}}
 .card.lift:hover{transform:scale(1.015)}
 
 @media (prefers-reduced-motion:reduce){
